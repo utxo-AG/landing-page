@@ -13,7 +13,7 @@ import { createTypeflow } from './typeflow.js';
   Lite mode (.is-lite on <html>, rules in styles/base.css): without hardware acceleration the scene is not
   created at all, and a scene that cannot hold its frame rate in the second after its entry is given up
   (loop stopped, observers disconnected, WebGL context released). The stages then show the still wordmark
-  and the panels simply appear (.is-still). On phones Hero.astro does not load this module at all.
+  and the panels simply appear (.is-still). Phones get .is-lite and .is-still at load (inline script in Base.astro), so Hero.astro does not load this module there.
 */
 const SOFTWARE = /swiftshader|llvmpipe|softpipe|software|basic render|mesa offscreen/i;
 const ENTRY = 2600;

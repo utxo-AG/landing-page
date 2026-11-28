@@ -235,7 +235,7 @@ const LOG_AFTER = ['', 'fan', 'fan', 'write'];
 .sd[data-shot="duo"] .sd-world{--cam:var(--cam4)}
 .sd[data-shot="api"] .sd-world{--cam:var(--cam5)}
 
-/* screens: bezel, edge light, reflection; blur and dimming follow --b */
+/* screens: bezel, edge light, reflection; blur and dimming follow --b (in lite mode only dimming, by an overlay) */
 .sd-screen{--b:var(--b0);position:absolute;left:0;top:0;width:calc(var(--w) * var(--u));height:calc(var(--h) * var(--u));margin:calc(var(--h) * var(--u) / -2) 0 0 calc(var(--w) * var(--u) / -2);padding:calc(.7 * var(--u));border-radius:calc(var(--r) * var(--u));background:#08090B;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),0 calc(4 * var(--u)) calc(9 * var(--u)) rgba(0,0,0,.55);font-size:calc(var(--fs) * var(--u));transform:translate3d(calc(var(--x) * var(--u)), calc((var(--y) + var(--rise, 0)) * var(--u)), calc(var(--z) * var(--u))) rotateY(calc(var(--a) * 1deg));filter:blur(calc(var(--b) * var(--u))) brightness(calc(1 - var(--b) * .65));transition:filter 1.6s ease}
 .sd[data-focus="chat"] .sd-screen{--b:var(--b1)}
 .sd[data-focus="dash"] .sd-screen{--b:var(--b2)}
@@ -243,6 +243,7 @@ const LOG_AFTER = ['', 'fan', 'fan', 'write'];
 .sd[data-focus="duo"] .sd-screen{--b:var(--b4)}
 .sd[data-focus="rack"] .sd-screen{--b:var(--b5)}
 .sd[data-focus="api"] .sd-screen{--b:var(--b6)}
+.is-lite .sd-screen::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#000;opacity:calc(var(--b) * .65);pointer-events:none;transition:opacity 1.6s ease}
 .sd-ui{position:relative;height:100%;overflow:hidden;border-radius:calc((var(--r) - .7) * var(--u));--m-bg:#111318;--m-fg:#EEF0F6;--m-muted:#8A909B;--m-rule:rgba(238,240,246,.1);--m-soft:rgba(238,240,246,.07);background:var(--m-bg);color:var(--m-fg)}
 .sd-ui--light{--m-bg:#fff;--m-fg:var(--fg);--m-muted:var(--muted);--m-rule:var(--rule);--m-soft:rgba(7,8,10,.06)}
 .sd-ui::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(118deg, rgba(255,255,255,.09) 0%, rgba(255,255,255,0) 32%)}
