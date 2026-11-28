@@ -44,7 +44,8 @@ button{font:inherit;color:inherit;border:0;padding:0;background:none;cursor:poin
   (software WebGL or none) or the scene cannot hold its frame rate. Everything that is expensive to paint
   on the CPU is switched off: the WebGL scene (a static wordmark shows instead), the grain, the moving
   page backdrop, and blur filters in the mockups.
-  Phones (below 760px at load) get .is-lite and .is-still from the inline script in Base.astro: the layers of
+  Phones (below 760px at load) and devices reporting less than 8 GB (navigator.deviceMemory, Chromium only)
+  get .is-lite and .is-still from the inline script in Base.astro: the layers of
   grain, backdrop and blurred 3D mockups made iOS WebKit kill and reload the tab.
   Still mode (.is-still, also set with .is-lite): no scene, the stages show the static wordmark.
 */
