@@ -4,7 +4,7 @@
 - Phones get lite mode
 - Class set in "Base.astro"
 - Showreel dims without blur
-- Lite mode below 8 GB
+- Reverted 8 GB rule
 
 ## 673a4868-c06f-4f97-8aed-401b3eac14e9 — 2026-11-26 UTC
 - Open items in SEO plan
