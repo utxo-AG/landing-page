@@ -112,3 +112,7 @@ B2B service keywords with enterprise intent have low volume and strong competito
 2. Re-check the Claude/EU Data Boundary section of `copilot-oder-ki-coworker` after 2026-12-09 (Microsoft changes the EU default that day).
 3. Before releasing `ki-agenten-einfuehren`: Art. 4 AI Act was amended by Regulation (EU) 2026/1744 (in force 2026-07-27; "support the development of AI literacy", no guaranteed level); update its wording. AI Act sources cite the consolidated EUR-Lex version of 2026-07-27; high-risk duties (Art. 26, Annex III) apply from 2027-12-02.
 4. Article idea: agents across company borders (discover, identify, pay, prove) with Masumi as the main example; figures only from Masumi with an as-of date.
+5. Search Console (state 2026-11-26): indexing requested for `/de/wissen`, the seven articles, `/de/managed-agents`, `/de/agent-factories`, `/de/agentic-coworker`; daily quota reached. Not yet re-requested (all already indexed, optional): `/de/ki-automationen`, `/de/software-development`, `/de/ai-adoption`, `/de/penetration-testing`.
+6. Cloudflare (Phil, later): allow PerplexityBot, turn on Crawler Hints.
+7. Clutch and Crunchbase profiles exist (Phil, 2026-11-26); their URLs plus LinkedIn go into Organization `sameAs`.
+8. Next release wave: calendar reminder for Phil on 2026-12-10 (`ki-agenten-einfuehren`, see Release waves).
