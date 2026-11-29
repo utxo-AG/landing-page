@@ -8,7 +8,7 @@ Plan for the full home page (structure, six looping mockups, references, closing
 
 ### Current state and how to continue (written 2026-11-24)
 
-Live on utxo.ag: commit `60c0643` (PR 33). `website-2027` and `master` hold the same content; the working tree is clean apart from the untracked, abandoned `site/` and `docs/site-2027-*`. No local server or headless browser is left running.
+Live on utxo.ag: PR 39 (2026-11-28; PR 38 was reverted by PR 39, so the content equals PR 37). `website-2027` and `master` hold the same content; the working tree is clean apart from the untracked, abandoned `site/` and `docs/site-2027-*`. No local server or headless browser is left running.
 
 - **Work**: on branch `website-2027`. `cd web && npm run dev` (http://localhost:4321/de, hot reload) or `npx astro build && npm run preview -- --port 4322` (production build). Before finishing: `python3 web/scripts/i18n-parity.py` (0 errors), build, look at the result in a browser on desktop and phone.
 - **Deploy** (only when Phil says so): commit, `git push origin website-2027`, `gh pr create --base master --head website-2027`, `gh pr merge --merge`. Railway deploys `master` automatically within about a minute. Do not use `railway up` (it would bypass `master`).
@@ -17,7 +17,12 @@ Live on utxo.ag: commit `60c0643` (PR 33). `website-2027` and `master` hold the 
 - **Open**:
   - Phil has to confirm the process statements on the service pages as true for utxo AG (e.g. approval before every release, training of teams, SSO, a trial operation phase, "Am Anfang prüft Ihr Team jedes Ergebnis", "Wir empfehlen, mit einer Rolle zu beginnen", all of Penetration Testing); the reports of the page agents list them.
   - Lawyer review of the legal texts (they still describe the old offer and old site functions).
-  - Unchecked: Firefox, real phones, a zoom change while the page is open, the Agent Factories page at 1920x1080 with motion.
+  - Unchecked: Firefox, Android phones, iPad, a zoom change while the page is open, the Agent Factories page at 1920x1080 with motion.
+  - **Memory (2026-11-28)**: the iPhone tab reloads (iOS WebKit killing the tab, iPhone 15 in Brave) are fixed by lite mode on phones (PR 37, confirmed by Phil). Open:
+    - Desktop: the Software Development showreel raises browser memory while it is in view (Phil: Brave on an M1 from about 1 GB to almost 2 GB; measured in Chrome at 1512x860, DPR 2, with `footprint`: +422 MB, +235 MB with blur off, +64 MB with the showreel hidden). About half is the blur, the rest the five large 3D screens; memory is released after scrolling on. Runs smoothly; Phil decided to keep the blur on desktop for now. Options if needed: blur off on desktop too (dimming overlay as on phones, `.is-lite .sd-screen::after` in `SoftwareDev.astro`), or smaller screen layers.
+    - Device detection: `navigator.deviceMemory` is unusable (Brave reports a lower value, an M1 lost the scene; PR 38 reverted). Browsers expose no free-memory signal.
+    - iPad: wider than 760px, so it gets the full desktop page (scene, blur) under the same WebKit per-tab limits as the iPhone; test on a real iPad, if it reloads extend lite mode to tablets (touch detection without touch laptops).
+    - Next suspects if reloads come back: Agent Factories and KI-Automationen (100+ small `preserve-3d` cube layers, no filters), `backdrop.js` (style recalculation of the whole document on every scroll frame).
   - Ideas not started: lighter Software Development showreel and Agent Factories stage in lite mode (64 % and 46 % of one CPU core in software rendering), a logo line under the hero, a named contact person, cal.com in a new tab, the hover flash when a panel closes, the tall phone layout of the CoWorker task lifecycle (1077px).
   - `scripts/og.py`: re-render the share images if the headline changes.
 
