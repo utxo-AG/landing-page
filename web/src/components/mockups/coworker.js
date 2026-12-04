@@ -1,7 +1,7 @@
 import { register } from '../../motion/loop.js';
 
 /*
-  Agentic CoWorker workspace, one pass = 24 s = three exchanges of 8 s, all times on the 0.4 s grid.
+  CoWorker workspace, one pass = 24 s = three exchanges of 8 s, all times on the 0.4 s grid.
   The exchange that is rendered in the page is the first of the list; the loop continues with the next one.
   Per exchange (offset from its start):
    0    old messages above the visible thread are removed; the person starts typing

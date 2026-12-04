@@ -1,0 +1,107 @@
+---
+/*
+  Web3, detail page, visual of the integration block: the client's systems on the left, the API on the right, a wire
+  between them. The loop walks through four calls: a request travels from a system to the API, a webhook travels
+  back. The marker in the list shows the system, the wire shows the direction, the dark card shows the call with
+  its fields and the answer. Sample data. The markup is the still and no-JS frame: the first call.
+*/
+const { v } = Astro.props;
+const first = v.events[0];
+---
+<div class="w3p-hooks" data-mockup="w3p-hooks" role="img" aria-label={v.label}>
+  <div class="w3p-hk mock-light" data-dir={first.dir} style={`--sel:0;--sys:${first.system}`}>
+    <div class="mock-bar label">
+      <span>{v.context}</span>
+      <span class="w3p-hk-count"><b data-n>1</b> / {v.events.length}</span>
+    </div>
+    <div class="w3p-hk-cols">
+      <div class="w3p-hk-sys">
+        <p class="label">{v.systems}</p>
+        <ul>
+          <i class="w3p-hk-cur" aria-hidden="true"></i>
+          {v.list.map((name, index) => <li class:list={[index === first.system && 'is-on']} data-sys={index}><i aria-hidden="true"></i><b>{name}</b></li>)}
+        </ul>
+      </div>
+      <div class="w3p-hk-wire">
+        <span class="w3p-faces label">{v.events.map((event, index) => <span class:list={['w3p-face', index === 0 && 'is-on']} data-f={index}>{v.kinds[event.dir]}</span>)}</span>
+        <i class="w3p-hk-line" aria-hidden="true"></i>
+      </div>
+      <div class="w3p-hk-card mock-dark">
+        <p class="label">{v.api}</p>
+        <div class="w3p-faces">
+          {v.events.map((event, index) => (
+            <div class:list={['w3p-face', index === 0 && 'is-on']} data-f={index} data-dir={event.dir} data-system={event.system}>
+              <b class="w3p-hk-call">{event.call}</b>
+              <dl>{event.fields.map((field) => <div><dt>{field.k}</dt><dd>{field.v}</dd></div>)}</dl>
+              <p><em class="st">{event.result}</em></p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { hooks } from './hooks.js';
+
+  document.querySelectorAll('[data-mockup="w3p-hooks"]').forEach(hooks);
+</script>
+
+<style is:global>
+.w3p-hooks{container-type:inline-size}
+.w3p-hk{--small:max(11px, .86em);border-radius:var(--radius);padding:clamp(18px, 3.6cqw, 36px);font-size:clamp(12.5px, 1.8cqw, 16.5px);line-height:1.3;box-shadow:0 44px 80px -42px rgba(12,18,48,.3)}
+.w3p-hk .mock-bar{padding-bottom:clamp(14px, 2cqw, 22px)}
+.w3p-hk-count{font-variant-numeric:tabular-nums}
+.w3p-hk-count b{font-weight:inherit;color:var(--m-fg)}
+.w3p-hk-cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,8fr);align-items:stretch;padding-top:1.4em}
+
+.w3p-hk-sys{display:flex;flex-direction:column}
+.w3p-hk-sys > .label{padding-bottom:.9em;color:var(--m-muted)}
+.w3p-hk-sys ul{--h:4.2em;position:relative;flex:1;display:flex;flex-direction:column;justify-content:center}
+.w3p-hk-sys li{position:relative;display:flex;align-items:center;gap:.8em;height:var(--h);padding:0 1em;opacity:.5;transition:opacity var(--t-fast)}
+.w3p-hk-sys li.is-on{opacity:1}
+.w3p-hk-sys li i{flex:none;width:.6em;height:.6em;border-radius:2px;box-shadow:inset 0 0 0 1.5px var(--m-fg);transition:background-color var(--t-fast)}
+.w3p-hk-sys li.is-on i{background:var(--m-fg)}
+.w3p-hk-sys li b{font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.w3p-hk-cur{position:absolute;left:0;right:0;top:calc(50% - var(--h) * 1.5);height:var(--h);border-radius:.7em;background:var(--m-soft);transform:translateY(calc(var(--sys) * 100%));transition:transform var(--t-move) var(--ease)}
+
+.w3p-hk-wire{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.8em;padding:0 .9em;color:var(--m-fg);text-align:center}
+.w3p-hk-wire .w3p-faces{width:100%}
+.w3p-hk-line{position:relative;display:block;width:100%;height:2px;background:repeating-linear-gradient(90deg, var(--m-fg) 0 6px, transparent 6px 14px)}
+.is-in .w3p-hk-line{animation:w3p-hk-flow .8s linear infinite}
+.w3p-hk-line::after{content:"";position:absolute;right:-2px;top:-4px;border:5px solid transparent;border-left-color:var(--m-fg);border-right:0}
+.w3p-hk[data-dir="in"] .w3p-hk-line{animation-direction:reverse}
+.w3p-hk[data-dir="in"] .w3p-hk-line::after{right:auto;left:-2px;border:5px solid transparent;border-right-color:var(--m-fg);border-left:0}
+@keyframes w3p-hk-flow{to{background-position:14px 0}}
+
+.w3p-hk-card{border-radius:calc(var(--radius) * .7);padding:1.3em 1.4em 1.4em;background:radial-gradient(rgba(238,240,246,.07) 1px, transparent 1.5px) 0 0 / 16px 16px,linear-gradient(160deg, #1B1D22 0%, #0E0F12 60%, #08090B 100%)}
+.w3p-hk-card > .label{color:var(--m-muted)}
+.w3p-hk-call{display:block;margin-top:.9em;font-size:1.3em;font-weight:600;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.w3p-hk-card dl{margin-top:1em;border-bottom:1px solid var(--m-rule)}
+.w3p-hk-card dl div{display:flex;justify-content:space-between;gap:1em;padding:.62em 0;border-top:1px solid var(--m-rule);white-space:nowrap}
+.w3p-hk-card dt{color:var(--m-muted)}
+.w3p-hk-card dd{min-width:0;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.w3p-hk-card p:last-child{margin-top:1.2em}
+.w3p-hk-card .st{display:inline-block;font-size:max(11px, .76em);padding:.5em .9em}
+
+.js .w3p-hk{opacity:0;transform:translateY(40px);transition:transform var(--t-stage) var(--ease) .1s,opacity var(--t-move) ease .1s}
+.js .is-in .w3p-hk{opacity:1;transform:none}
+
+@container (max-width:560px){
+  .w3p-hk{font-size:clamp(12.5px, 3.8cqw, 15px)}
+  .w3p-hk-cols{display:block}
+  .w3p-hk-sys ul{--h:3.2em}
+  .w3p-hk-wire{flex-direction:row;justify-content:flex-start;gap:1em;padding:1.1em 1em}
+  .w3p-hk-wire .w3p-faces{width:auto;min-width:6em;text-align:left}
+  .w3p-hk-line{flex:1;width:auto}
+}
+@media (max-width:760px){
+  .w3p-hk{--small:max(10px, .84em)}
+  .w3p-hk-card .st{font-size:max(10px, .76em)}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .w3p-hk,.w3p-hk-sys li,.w3p-hk-sys li i,.w3p-hk-cur{transition:none}
+  .is-in .w3p-hk-line{animation:none}
+}
+</style>

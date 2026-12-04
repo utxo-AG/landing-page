@@ -3,7 +3,7 @@
 import { teamOf } from './team.js';
 
 const { t } = Astro.props;
-const p = t.servicePages['agentic-coworker'].process;
+const p = t.servicePages['managed-agents'].coworker.process;
 const { lena } = teamOf(t);
 const last = p.rail.length - 1;
 const number = (i) => String(i + 1).padStart(2, '0');

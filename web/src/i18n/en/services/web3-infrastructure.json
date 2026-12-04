@@ -1,0 +1,344 @@
+{
+  "title": "Web3 Development, Tokenization and Blockchain Infrastructure | utxo AG",
+  "description": "utxo AG develops and operates Web3 infrastructure and applications: tokenization, payments, smart contracts and dApps, nodes and APIs, up to the no-code tool.",
+  "tagline": "Web3 development, tokenization and blockchain infrastructure for enterprises",
+  "lede": "We develop and operate Web3 infrastructure and applications, from nodes and APIs to no-code tools. This includes the full NMKR stack and Masumi.",
+  "faq": [
+    {
+      "q": "Do you only work with the NMKR stack?",
+      "a": "No. The NMKR stack is our own foundation and often a short path, because much is already in place. Where a project needs something else, we develop it individually."
+    },
+    {
+      "q": "Do our systems have to work with a blockchain directly?",
+      "a": "No. Your systems talk to an API and receive events back as webhooks. Nodes, transactions and confirmations sit behind it."
+    },
+    {
+      "q": "What does Web3 have to do with AI agents?",
+      "a": "Agents that assign and accept tasks on their own must be able to find each other, identify themselves and pay. That is what Masumi is for: decentralized payments, identity and discovery for AI agents. Masumi is developed and operated together with the Serviceplan Group. utxo AG is responsible for technology and hosting."
+    },
+    {
+      "q": "Who operates the infrastructure?",
+      "a": "We define that with you for each project. utxo AG can operate and monitor nodes, interfaces and applications. Hosting also follows your requirements."
+    },
+    {
+      "q": "How long does a project take?",
+      "a": "That depends on the project. Issuing assets with existing tools is faster than a custom application with smart contracts. You receive an estimate after the first conversation and the concept."
+    },
+    {
+      "q": "Which legal questions need to be clarified in advance?",
+      "a": "Tokenization and payments can touch regulatory questions, depending on the asset, the country and the business model. utxo AG does not provide legal advice. We recommend clarifying these questions early with your legal counsel, and we implement the requirements technically."
+    }
+  ],
+  "scope": {
+    "title": "What we take on",
+    "text": "Individual parts or the whole stack. What we develop, we can also operate.",
+    "points": [
+      {
+        "name": "Tokenization",
+        "text": "Create, issue and manage digital assets, one at a time or in large numbers, through an API or a no-code tool.",
+        "tag": "Assets"
+      },
+      {
+        "name": "Payments",
+        "text": "Accept and match payments, tied to the issue of an asset or on their own. This includes x402, the open protocol for payments directly over HTTP, for example between AI agents and services.",
+        "tag": "Payment"
+      },
+      {
+        "name": "Smart contracts and dApps",
+        "text": "Rules that are executed on chain, and the applications through which your customers or your team use them.",
+        "tag": "Logic and interface"
+      },
+      {
+        "name": "Nodes and APIs",
+        "text": "The infrastructure behind it: nodes, interfaces and monitoring. Your systems talk to an API, not directly to the blockchain.",
+        "tag": "Infrastructure"
+      }
+    ],
+    "visual": {
+      "label": "Animated example of a smart contract: payment and asset are deposited, three rules are checked. If they are met, asset and payment are exchanged. If the amount differs, both sides get back what they deposited.",
+      "context": "Smart contract · payment against asset",
+      "parties": {
+        "buyer": "Buyer",
+        "contract": "Smart contract",
+        "seller": "Provider"
+      },
+      "tokens": {
+        "payment": "Payment",
+        "asset": "Asset"
+      },
+      "rulesLabel": "Rules in the contract",
+      "rules": [
+        "Amount is correct",
+        "Asset is deposited",
+        "Deadline met"
+      ],
+      "resultLabel": "Result",
+      "states": {
+        "open": {
+          "buyer": "sends the payment",
+          "contract": "waits for both sides",
+          "seller": "provides the asset"
+        },
+        "held": {
+          "buyer": "payment deposited",
+          "contract": "checks the rules",
+          "seller": "asset deposited"
+        }
+      },
+      "cases": [
+        {
+          "name": "Case 1 · rules met",
+          "checks": [
+            true,
+            true,
+            true
+          ],
+          "buyer": "asset received",
+          "contract": "executed",
+          "seller": "payment received",
+          "result": "The asset goes to the buyer, the payment to the provider."
+        },
+        {
+          "name": "Case 2 · amount differs",
+          "checks": [
+            false,
+            true,
+            true
+          ],
+          "buyer": "payment returned",
+          "contract": "not executed",
+          "seller": "asset returned",
+          "result": "Both sides get back what they deposited."
+        }
+      ]
+    }
+  },
+  "stack": {
+    "title": "One stack, four layers",
+    "text": "Infrastructure, API, no-code tools and applications work together. The NMKR stack is the example: no-code toolsets, API and infrastructure for tokenization and payments, developed by utxo AG.",
+    "visual": {
+      "label": "Animated diagram: four layers of a Web3 stack, from bottom to top infrastructure, API, no-code tools and applications. The lower three form the NMKR stack, your application sits on top.",
+      "layer": "Layer",
+      "example": "The NMKR example",
+      "own": "NMKR stack",
+      "yours": "Your application",
+      "layers": [
+        {
+          "name": "Infrastructure",
+          "items": [
+            "Nodes",
+            "Smart contracts",
+            "Monitoring"
+          ],
+          "text": "Nodes, smart contracts and monitoring: the foundation everything else runs on.",
+          "example": "Infrastructure for tokenization and payments"
+        },
+        {
+          "name": "API",
+          "items": [
+            "Issue",
+            "Payment",
+            "Query",
+            "Webhooks"
+          ],
+          "text": "One interface for issue, payment and query. Your systems talk to the API, not to the blockchain.",
+          "example": "API for tokenization and payments"
+        },
+        {
+          "name": "No-code tools",
+          "items": [
+            "Tokenization",
+            "Payments"
+          ],
+          "text": "Interfaces in which business teams work without development of their own.",
+          "example": "NMKR Studio, the no-code toolset for tokenization"
+        },
+        {
+          "name": "Applications",
+          "items": [
+            "dApps",
+            "Shops",
+            "Portals"
+          ],
+          "text": "dApps, shops and portals for your customers or your team, developed individually.",
+          "example": "Developed for organizations as NMKR"
+        }
+      ]
+    }
+  },
+  "project": {
+    "title": "How a project runs",
+    "text": "It starts with the question of what Web3 should do in your project and what it should not. Implementation then follows in manageable steps. How long it takes depends on the project.",
+    "steps": [
+      {
+        "name": "Goal and concept",
+        "text": "We clarify with you what is to be tokenized or processed, who uses it and which requirements apply.",
+        "note": "Concept"
+      },
+      {
+        "name": "Architecture",
+        "text": "We define what runs on chain, what stays in your systems and how the two are connected.",
+        "note": "Architecture"
+      },
+      {
+        "name": "Development",
+        "text": "We develop smart contracts, interfaces and front ends and show you the current state regularly.",
+        "note": "Working versions"
+      },
+      {
+        "name": "Test",
+        "text": "Before launch everything runs in a test environment without real value. You approve the launch.",
+        "note": "Your approval"
+      },
+      {
+        "name": "Operation",
+        "text": "On request we operate and monitor infrastructure and application and develop them further.",
+        "note": "Hosting to your requirements"
+      }
+    ]
+  },
+  "integration": {
+    "title": "Integration with your systems",
+    "text": "Your systems do not need to know a blockchain. They talk to an API and receive events back as webhooks. What gets connected, we define together.",
+    "points": [
+      {
+        "name": "API",
+        "text": "Issue, payment and query through one interface, for example from a shop, ERP or customer portal.",
+        "tag": "Request"
+      },
+      {
+        "name": "Webhooks",
+        "text": "Events such as a received payment or a confirmed transaction go back to your systems.",
+        "tag": "Event"
+      },
+      {
+        "name": "No-code tool",
+        "text": "Where no integration is needed, business teams work directly in an interface.",
+        "tag": "No development"
+      },
+      {
+        "name": "Hosting",
+        "text": "Where infrastructure and application run is defined per project according to your requirements.",
+        "tag": "Per project"
+      }
+    ],
+    "visual": {
+      "label": "Animated example with sample data: shop, ERP and customer portal are connected through an API. Requests go to the API, events come back as webhooks.",
+      "context": "Integration · API and webhooks",
+      "systems": "Your systems",
+      "api": "API",
+      "kinds": {
+        "out": "Request",
+        "in": "Webhook"
+      },
+      "list": [
+        "Shop",
+        "ERP",
+        "Customer portal"
+      ],
+      "events": [
+        {
+          "system": 0,
+          "dir": "out",
+          "call": "POST /v1/assets",
+          "fields": [
+            {
+              "k": "Project",
+              "v": "Project A"
+            },
+            {
+              "k": "Asset",
+              "v": "Asset 0412"
+            },
+            {
+              "k": "Order",
+              "v": "B-2087"
+            }
+          ],
+          "result": "201 · created"
+        },
+        {
+          "system": 1,
+          "dir": "in",
+          "call": "payment.received",
+          "fields": [
+            {
+              "k": "Asset",
+              "v": "Asset 0412"
+            },
+            {
+              "k": "Order",
+              "v": "B-2087"
+            },
+            {
+              "k": "Payment",
+              "v": "received"
+            }
+          ],
+          "result": "delivered to ERP"
+        },
+        {
+          "system": 0,
+          "dir": "in",
+          "call": "asset.delivered",
+          "fields": [
+            {
+              "k": "Asset",
+              "v": "Asset 0412"
+            },
+            {
+              "k": "Transaction",
+              "v": "a3f9…c21e"
+            },
+            {
+              "k": "Status",
+              "v": "confirmed on chain"
+            }
+          ],
+          "result": "delivered to shop"
+        },
+        {
+          "system": 2,
+          "dir": "out",
+          "call": "GET /v1/assets/0412",
+          "fields": [
+            {
+              "k": "Status",
+              "v": "delivered"
+            },
+            {
+              "k": "Transaction",
+              "v": "a3f9…c21e"
+            },
+            {
+              "k": "Block",
+              "v": "2843"
+            }
+          ],
+          "result": "200 · found"
+        }
+      ]
+    }
+  },
+  "reference": {
+    "title": "In use: NMKR and Masumi.",
+    "nmkr": {
+      "studio": {
+        "name": "NMKR Studio",
+        "text": "The no-code toolset for tokenization.",
+        "tag": "No-code"
+      },
+      "link": {
+        "text": "Visit NMKR",
+        "href": "https://www.nmkr.io"
+      }
+    },
+    "masumi": {
+      "partner": "Partnership",
+      "link": {
+        "text": "Visit Masumi",
+        "href": "https://www.masumi.network"
+      }
+    }
+  }
+}

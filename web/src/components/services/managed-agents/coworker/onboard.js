@@ -1,4 +1,4 @@
-import { register } from '../../../motion/loop.js';
+import { register } from '../../../../motion/loop.js';
 
 /*
   Onboarding rail, one pass = 10 s, all times on the 0.4 s grid. The portrait stands at one of five stations (--k);

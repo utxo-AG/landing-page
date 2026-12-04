@@ -1,4 +1,4 @@
-import { register } from '../../../motion/loop.js';
+import { register } from '../../../../motion/loop.js';
 
 /*
   Three channels, one task list. One pass = 14.4 s = three windows of 4.8 s, all times on the 0.4 s grid.

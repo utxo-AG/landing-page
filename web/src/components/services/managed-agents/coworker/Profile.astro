@@ -3,7 +3,7 @@
 import { teamOf } from './team.js';
 
 const { t } = Astro.props;
-const p = t.servicePages['agentic-coworker'].profile;
+const p = t.servicePages['managed-agents'].coworker.profile;
 const { team, lena } = teamOf(t);
 const lead = team[p.reports];
 ---

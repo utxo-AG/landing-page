@@ -77,9 +77,9 @@ Off-page priority: links "entwickelt von utxo AG" on nmkr.io, sokosumi.com, masu
 
 `published` in `web/src/content/articles.json` controls what is live.
 - Wave 1 (first deploy): `copilot-oder-ki-coworker` (published 2026-07-31, the date of the comparison page it continues; updated 2026-11-26), `digitaler-coworker`, `ki-automatisierung-oder-rpa`, `ki-agenten-betreiben-lassen` and `ki-agenten-betreiben` (Managed Agents), `agent-factory` and `agent-registry` (Agent Factories). Seven at once because Phil wants Managed Agents and Agent Factories covered soon and the articles link to each other.
-- December 2026: `ki-agenten-einfuehren` (shorten its repeated OWASP/BSI part, link to `ki-agenten-betreiben`).
-- January 2027: `individualsoftware-oder-standardsoftware` (after a legal check of the Data Act statements).
-- February 2027: `penetrationstest-ki-anwendungen`, only after Phil confirms the pentest process statements.
+- December 2026: `ki-agenten-einfuehren` (prepared on 2026-12-04: OWASP/BSI part shortened, link to `ki-agenten-betreiben`, Art. 4 wording updated to Regulation (EU) 2026/1744 checked against the Official Journal text on EUR-Lex, opened 2026-12-04).
+- 2026-12-04: Agentic CoWorker merged into Managed Agents; the CoWorker articles now belong to `managed-agents` and link to `/de/managed-agents#coworker`; `/de/agentic-coworker` redirects there (301). New service page `/de/web3-infrastruktur` (no article yet).
+- Released 2026-12-04 on Phil's decision, together with `ki-agenten-einfuehren`: `individualsoftware-oder-standardsoftware` (Data Act statements checked against the Bundesnetzagentur page by the advisor, no lawyer review; "Stand Dezember 2026" and a no-legal-advice note added) and `penetrationstest-ki-anwendungen` (Phil released it after reading it; MITRE ATLAS description and the status of OWASP's 2026 LLM list not verified). All ten articles are live; the pipeline is empty.
 - Next topics: running costs of agents, hosting agents, EU AI Act duties for agents, MCP in the enterprise, integrating agents into ERP, CRM and SSO.
 - Before each release Phil checks the article's open points and may add one first-hand detail; then set `published` (and `modified` only after real changes).
 
@@ -115,4 +115,4 @@ B2B service keywords with enterprise intent have low volume and strong competito
 5. Search Console (state 2026-11-26): indexing requested for `/de/wissen`, the seven articles, `/de/managed-agents`, `/de/agent-factories`, `/de/agentic-coworker`; daily quota reached. Not yet re-requested (all already indexed, optional): `/de/ki-automationen`, `/de/software-development`, `/de/ai-adoption`, `/de/penetration-testing`.
 6. Cloudflare (Phil, later): allow PerplexityBot, turn on Crawler Hints.
 7. Clutch and Crunchbase profiles exist (Phil, 2026-11-26); their URLs plus LinkedIn go into Organization `sameAs`.
-8. Next release wave: calendar reminder for Phil on 2026-12-10 (`ki-agenten-einfuehren`, see Release waves).
+8. Release waves are done (all ten articles live since 2026-12-04); the reminder of 2026-12-10 is obsolete. Next: new topics, see Release waves.

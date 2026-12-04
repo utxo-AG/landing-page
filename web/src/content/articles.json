@@ -3,7 +3,7 @@
     "lang": "de",
     "slug": "digitaler-coworker",
     "author": "Phil Isenmann",
-    "service": "agentic-coworker",
+    "service": "managed-agents",
     "title": "Digitaler CoWorker: Definition und Abgrenzung | utxo AG",
     "heading": "Was ist ein digitaler CoWorker? Abgrenzung zu Chatbot, KI-Assistent und RPA",
     "description": "Was ein digitaler CoWorker ist und wie er sich von Chatbot, KI-Assistent und RPA unterscheidet: Definition, Vergleich an einer Kundenbeschwerde und Grenzen.",
@@ -20,7 +20,7 @@
     "heading": "KI-Agenten im Unternehmen einführen: von der Prozessauswahl bis zum Betrieb",
     "description": "KI-Agenten im Unternehmen einführen: Prozess nach fünf Kriterien wählen, mit echten Daten pilotieren, Rechte begrenzen und den Betrieb von Anfang an regeln.",
     "lede": "Welcher Prozess zuerst, wie der Pilot zugeschnitten wird und was der Betrieb braucht.",
-    "published": null,
+    "published": "2026-12-04",
     "modified": null
   },
   {
@@ -39,7 +39,7 @@
     "lang": "de",
     "slug": "copilot-oder-ki-coworker",
     "author": "Phil Isenmann",
-    "service": "agentic-coworker",
+    "service": "managed-agents",
     "title": "Copilot oder KI-CoWorker: Entscheidungshilfe | utxo AG",
     "heading": "Microsoft Copilot oder individueller KI-CoWorker: Entscheidungshilfe",
     "description": "Microsoft 365 Copilot, Copilot Cowork oder ein individueller KI-CoWorker? Wann welche Lösung passt, mit Vergleich, Checkliste und Microsoft-Quellen.",
@@ -68,7 +68,7 @@
     "heading": "Penetrationstest für KI-Anwendungen und KI-Agenten: was geprüft wird",
     "description": "Was ein Penetrationstest für KI-Anwendungen und Agenten prüft: Prompt Injection, Tool-Rechte, Datenabfluss, Retrieval und Mandantentrennung.",
     "lede": "Was ein Penetrationstest bei Sprachmodellen und Agenten prüft und warum ein klassischer Web-Pentest diese Lücken übersieht.",
-    "published": null,
+    "published": "2026-12-04",
     "modified": null
   },
   {
@@ -80,7 +80,7 @@
     "heading": "Individualsoftware oder Standardsoftware: die Make-or-Buy-Entscheidung, wenn KI dazukommt",
     "description": "Individualsoftware oder Standardsoftware: Standard für Routineprozesse, eigene Software, wo der Prozess zählt. Kosten, Lock-in, Data Act und KI im Vergleich.",
     "lede": "Standardsoftware für Prozesse, die überall gleich laufen, Individualsoftware dort, wo ein Prozess Sie unterscheidet. KI verschiebt diese Grenze.",
-    "published": null,
+    "published": "2026-12-04",
     "modified": null
   },
   {

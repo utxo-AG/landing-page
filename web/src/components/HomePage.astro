@@ -11,6 +11,7 @@ import Factory from './mockups/Factory.astro';
 import Adoption from './mockups/Adoption.astro';
 import CoWorker from './mockups/CoWorker.astro';
 import PenTest from './mockups/PenTest.astro';
+import Web3 from './mockups/Web3.astro';
 import References from './References.astro';
 import Security from './Security.astro';
 import Closing from './Closing.astro';
@@ -18,14 +19,15 @@ import PressBand from './PressBand.astro';
 import Footer from './Footer.astro';
 
 const { t } = Astro.props;
+const service = (id) => t.services.find((entry) => entry.id === id);
 const sections = [
   { id: 'software-development', layout: 'mockup-right', Mockup: SoftwareDev },
   { id: 'agent-factories', layout: 'stage', Mockup: Factory },
-  { id: 'managed-agents', layout: 'mockup-left', Mockup: ManagedAgents },
-  { id: 'agentic-coworker', layout: 'mockup-right', Mockup: CoWorker },
+  { id: 'managed-agents', layout: 'mockup-left', Mockup: ManagedAgents, second: { layout: 'mockup-right', Mockup: CoWorker } },
   { id: 'ki-automationen', layout: 'stage', Mockup: Automation },
   { id: 'penetration-testing', layout: 'mockup-left', Mockup: PenTest },
   { id: 'ai-adoption', layout: 'mockup-right', Mockup: Adoption },
+  { id: 'web3-infrastructure', layout: 'mockup-left', Mockup: Web3 },
 ];
 ---
 <Base t={t}>
@@ -33,10 +35,17 @@ const sections = [
   <main id="main">
     <Hero t={t} />
     <Overview t={t} />
-    {sections.map(({ id, layout, Mockup }) => (
-      <ServiceSection service={t.services.find((entry) => entry.id === id)} layout={layout} more={t.servicePages[id] && t.servicePage.more}>
-        <Mockup t={t} />
-      </ServiceSection>
+    {sections.map(({ id, layout, Mockup, second }) => (
+      <Fragment>
+        <ServiceSection service={service(id)} layout={layout} more={t.servicePages[id] && t.servicePage.more}>
+          <Mockup t={t} />
+        </ServiceSection>
+        {second && (
+          <ServiceSection service={service(id).second} layout={second.layout} follow>
+            <second.Mockup t={t} />
+          </ServiceSection>
+        )}
+      </Fragment>
     ))}
     <References t={t} />
     <Security t={t} />

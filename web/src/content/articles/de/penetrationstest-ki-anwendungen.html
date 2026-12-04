@@ -9,7 +9,7 @@
 
 <section>
 <h2>Die Risikoklassen im Überblick</h2>
-<p>Für die Einordnung der Risiken gibt es öffentliche Rahmenwerke. Die OWASP Top 10 for LLM Applications 2025 benennen die häufigsten Risikoklassen, der OWASP-Leitfaden zu agentischen Systemen ergänzt Bedrohungen wie Tool-Missbrauch und den Missbrauch von Identitäten und Rechten. MITRE ATLAS sammelt Taktiken und Techniken von Angreifern gegen KI-Systeme samt Fallstudien, und die Taxonomie NIST AI 100-2 ordnet Angriffe wie direkte und indirekte Prompt Injection sowie die Sicherheit von Agenten begrifflich ein. Diese Quellen helfen bei der Einordnung, der konkrete Prüfumfang ergibt sich aus Ihrer Anwendung.</p>
+<p>Für die Einordnung der Risiken gibt es öffentliche Rahmenwerke. Die OWASP Top 10 for LLM Applications 2025 benennen die häufigsten Risikoklassen, die OWASP Top 10 for Agentic Applications ergänzen Bedrohungen wie Tool-Missbrauch und den Missbrauch von Identitäten und Rechten. MITRE ATLAS sammelt Taktiken und Techniken von Angreifern gegen KI-Systeme samt Fallstudien, und die Taxonomie NIST AI 100-2 ordnet Angriffe wie direkte und indirekte Prompt Injection sowie die Sicherheit von Agenten begrifflich ein. Diese Quellen helfen bei der Einordnung, der konkrete Prüfumfang ergibt sich aus Ihrer Anwendung.</p>
 <table>
 <thead>
 <tr><th>Risikoklasse</th><th>Was geprüft wird</th><th>Typischer Befund</th></tr>
@@ -54,7 +54,7 @@
 <section>
 <h2>So gehen wir beim Test vor</h2>
 <p>Am Anfang steht eine Bestandsaufnahme: Welche Modelle und Anbieter sind im Einsatz, welche Datenquellen fliessen in den Kontext, welche Tools kann der Agent aufrufen und mit welchen Konten, wo wird die Ausgabe angezeigt oder weiterverarbeitet. Daraus entsteht ein Bild der Vertrauensgrenzen. Jede Stelle, an der fremder Inhalt in den Kontext gelangt, ist ein möglicher Einstieg, und jedes Tool mit Schreib- oder Senderechten ein möglicher Hebel.</p>
-<p>Der eigentliche Test kombiniert Handarbeit und Wiederholung. Angriffsideen für die einzelnen Risikoklassen werden von Hand an die Anwendung angepasst, weil sich ein Support-Agent anders verhält als eine Dokumentensuche. Vielversprechende Varianten laufen anschliessend mehrfach, um zu sehen, wie zuverlässig sie wirken. Parallel prüfen wir die Umgebung wie bei jeder anderen Anwendung: Anmeldung, Berechtigungen der Schnittstellen, Speicherung der Gesprächsverläufe, Trennung der Mandanten in Datenbank und Vektorspeicher.</p>
+<p>Der eigentliche Test kombiniert Handarbeit und Wiederholung. Angriffsideen für die oben genannten Angriffswege werden von Hand an die Anwendung angepasst, weil sich ein Support-Agent anders verhält als eine Dokumentensuche. Vielversprechende Varianten laufen anschliessend mehrfach, um zu sehen, wie zuverlässig sie wirken. Parallel prüfen wir die Umgebung wie bei jeder anderen Anwendung: Anmeldung, Berechtigungen der Schnittstellen, Speicherung der Gesprächsverläufe, Trennung der Mandanten in Datenbank und Vektorspeicher.</p>
 <p>Bei Agenten, die dauerhaft im Betrieb laufen, etwa als <a href="/de/managed-agents">Managed Agents</a>, lohnt sich ein Blick auf die Protokolle: Lassen sich Tool-Aufrufe im Nachhinein nachvollziehen, und fällt ein ungewöhnliches Muster auf, bevor Schaden entsteht?</p>
 </section>
 

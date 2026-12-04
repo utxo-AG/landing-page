@@ -52,19 +52,15 @@
     },
     {
       "id": "managed-agents",
-      "name": "Managed Agents",
-      "short": "AI agents that we develop, host and monitor for you.",
+      "name": "Managed Agents and CoWorker",
+      "short": "AI agents and AI CoWorkers that we develop, host and monitor for you.",
       "body": "We develop, host and monitor your AI agents. You can see at any time what is running, what is done and where your approval is needed.",
       "mockupLabel": "Animated example: operations console with running AI agents and one task waiting for your approval.",
+      "second": {
+        "body": "As AI CoWorkers, agents join your team like colleagues. They take on tasks in the channel your team already uses, ask when something is unclear and deliver results for review.",
+        "mockupLabel": "Animated example: an AI CoWorker works in the team channel, asks questions and delivers results for review."
+      },
       "href": "/en/managed-agents"
-    },
-    {
-      "id": "agentic-coworker",
-      "name": "Agentic CoWorker",
-      "short": "AI CoWorkers that join your team like colleagues.",
-      "body": "AI CoWorkers join your team like colleagues. They take on tasks in the channel your team already uses, ask when something is unclear and deliver results for review.",
-      "mockupLabel": "Animated example: an AI CoWorker works in the team channel, asks questions and delivers results for review.",
-      "href": "/en/agentic-coworker"
     },
     {
       "id": "ki-automationen",
@@ -89,6 +85,14 @@
       "body": "Together with you, we identify the use cases with the greatest benefit and bring them into production step by step. Some are in production within a few weeks, others take months. We support the rollout in your teams.",
       "mockupLabel": "Animated example: use cases are selected by benefit and effort and brought into production.",
       "href": "/en/ai-adoption"
+    },
+    {
+      "id": "web3-infrastructure",
+      "name": "Web3 Infrastructure and Applications",
+      "short": "Tokenization, payments, smart contracts and dApps, from infrastructure to no-code tools.",
+      "body": "We develop and operate Web3 infrastructure and applications: tokenization, payments, smart contracts and dApps, nodes and APIs. This includes the full NMKR stack with no-code toolsets and API as well as Masumi, the decentralized infrastructure for AI agents, developed together with Serviceplan Group.",
+      "mockupLabel": "Animated example: a digital asset is issued through an API, paid for and confirmed on chain.",
+      "href": "/en/web3-infrastructure"
     }
   ],
   "menu": {

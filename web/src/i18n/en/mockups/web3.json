@@ -1,0 +1,74 @@
+{
+  "context": "Tokenization and payments · API",
+  "asset": "Asset",
+  "projects": [
+    "Project A",
+    "Project B",
+    "Project C"
+  ],
+  "hashes": [
+    "a3f9…c21e",
+    "7b02…e4d8",
+    "c95d…08fa",
+    "18ae…b73c",
+    "f460…2d91",
+    "5e7c…a0b6"
+  ],
+  "stations": [
+    {
+      "name": "API request",
+      "active": "being checked",
+      "done": "accepted"
+    },
+    {
+      "name": "Payment",
+      "active": "pending",
+      "done": "received"
+    },
+    {
+      "name": "Confirmation",
+      "active": "transaction sent",
+      "done": "confirmed on chain"
+    },
+    {
+      "name": "Delivery",
+      "active": "being delivered",
+      "done": "delivered"
+    }
+  ],
+  "confirmations": "{n} of {of} confirmations",
+  "block": "Block",
+  "log": "Log",
+  "logNote": "API and webhooks",
+  "lines": [
+    {
+      "tag": "API",
+      "text": "POST /v1/assets",
+      "sub": "{asset} requested"
+    },
+    {
+      "tag": "Payment",
+      "text": "Payment received",
+      "sub": "{asset} · {project}"
+    },
+    {
+      "tag": "Chain",
+      "text": "Transaction {hash}",
+      "sub": "in block {block}"
+    },
+    {
+      "tag": "Webhook",
+      "text": "asset.delivered",
+      "sub": "{asset} delivered"
+    }
+  ],
+  "counters": {
+    "requested": "requested",
+    "confirmed": "confirmed",
+    "delivered": "delivered"
+  },
+  "base": {
+    "count": 411,
+    "block": 2841
+  }
+}

@@ -37,7 +37,7 @@
   "example": {
     "title": "One use case, assessed on one page",
     "text": "An example: a mechanical engineering company wants to prepare quotes faster. The profile records how the process runs today, which data is available, who is involved and where a person continues to decide. The estimate states a range and the assumptions behind it.",
-    "note": "The profile also shows which form the solution should take: an AI automation, an Agentic CoWorker in the team, a managed agent or custom software."
+    "note": "The profile also shows which form the solution should take: an AI automation, an AI CoWorker in the team, a managed agent or custom software."
   },
   "project": {
     "title": "How a project runs",
@@ -119,7 +119,7 @@
     },
     {
       "q": "What happens after the first use case?",
-      "a": "The roadmap contains the next use cases. Depending on the task, they become AI automations, Agentic CoWorkers or managed agents. When many agents are created, a shared foundation on which they are developed and operated in series becomes worthwhile."
+      "a": "The roadmap contains the next use cases. Depending on the task, they become AI automations, AI CoWorkers or managed agents. When many agents are created, a shared foundation on which they are developed and operated in series becomes worthwhile."
     }
   ],
   "board": {
@@ -532,7 +532,7 @@
         ],
         "recommendation": {
           "text": "Second wave",
-          "form": "Implementation as an Agentic CoWorker in the service team"
+          "form": "Implementation as an AI CoWorker in the service team"
         }
       }
     ]
@@ -592,7 +592,7 @@
       },
       {
         "name": "Complaint handling",
-        "form": "Agentic CoWorker",
+        "form": "AI CoWorker",
         "estimate": "approx. 4 months",
         "team": "Quality",
         "wave": 1,

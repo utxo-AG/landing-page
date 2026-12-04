@@ -8,7 +8,7 @@
 import { teamOf } from './team.js';
 
 const { t } = Astro.props;
-const e = t.servicePages['agentic-coworker'].example;
+const e = t.servicePages['managed-agents'].coworker.example;
 const { team } = teamOf(t);
 const person = (entry) => (entry.member === undefined ? entry : team[entry.member]);
 const FINAL = 7;

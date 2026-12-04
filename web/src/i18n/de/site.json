@@ -52,19 +52,15 @@
     },
     {
       "id": "managed-agents",
-      "name": "Managed Agents",
-      "short": "KI-Agenten, die wir für Sie entwickeln, hosten und überwachen.",
+      "name": "Managed Agents und CoWorker",
+      "short": "KI-Agenten und KI-CoWorker, die wir für Sie entwickeln, hosten und überwachen.",
       "body": "Wir entwickeln, hosten und überwachen Ihre KI-Agenten. Sie sehen jederzeit, was läuft, was erledigt ist und wo Ihre Freigabe nötig ist.",
       "mockupLabel": "Animierte Beispielansicht: Betriebskonsole mit laufenden KI-Agenten und einer Aufgabe, die auf Ihre Freigabe wartet.",
+      "second": {
+        "body": "Als KI-CoWorker integrieren sich Agenten wie Kolleginnen und Kollegen in Ihr Team. Sie übernehmen Aufgaben im gewohnten Kanal, fragen nach und liefern Ergebnisse zur Abstimmung.",
+        "mockupLabel": "Animierte Beispielansicht: Ein KI-CoWorker arbeitet im Teamkanal mit, fragt nach und liefert Ergebnisse zur Abstimmung."
+      },
       "href": "/de/managed-agents"
-    },
-    {
-      "id": "agentic-coworker",
-      "name": "Agentic CoWorker",
-      "short": "KI-CoWorker, die sich wie Kolleginnen und Kollegen in Ihr Team integrieren.",
-      "body": "KI-CoWorker integrieren sich wie Kolleginnen und Kollegen in Ihr Team. Sie übernehmen Aufgaben im gewohnten Kanal, fragen nach und liefern Ergebnisse zur Abstimmung.",
-      "mockupLabel": "Animierte Beispielansicht: Ein KI-CoWorker arbeitet im Teamkanal mit, fragt nach und liefert Ergebnisse zur Abstimmung.",
-      "href": "/de/agentic-coworker"
     },
     {
       "id": "ki-automationen",
@@ -89,6 +85,14 @@
       "body": "Wir identifizieren mit Ihnen die Anwendungsfälle mit dem grössten Nutzen und führen sie Schritt für Schritt in den Betrieb. Manche sind in wenigen Wochen produktiv, andere brauchen Monate. Wir begleiten die Einführung in Ihren Teams.",
       "mockupLabel": "Animierte Beispielansicht: Use Cases werden nach Nutzen und Aufwand ausgewählt und in den Betrieb geführt.",
       "href": "/de/ai-adoption"
+    },
+    {
+      "id": "web3-infrastructure",
+      "name": "Web3-Infrastruktur und Anwendungen",
+      "short": "Tokenisierung, Payments, Smart Contracts und dApps, von der Infrastruktur bis zum No-Code-Tool.",
+      "body": "Wir entwickeln und betreiben Web3-Infrastruktur und Anwendungen: Tokenisierung, Payments, Smart Contracts und dApps, Nodes und APIs. Dazu gehören der vollständige NMKR Stack mit No-Code-Toolsets und API sowie Masumi, die dezentrale Infrastruktur für KI-Agenten, gemeinsam mit der Serviceplan Group entwickelt.",
+      "mockupLabel": "Animierte Beispielansicht: Ein digitales Asset wird über eine API ausgegeben, bezahlt und on-chain bestätigt.",
+      "href": "/de/web3-infrastruktur"
     }
   ],
   "menu": {
