@@ -1,6 +1,8 @@
 # Changes
 
 ## 88bb640a — 2026-12-04 UTC
+- Data Act source added
+- Open facts verified at sources
 - Merged CoWorker into "Managed Agents"
 - Home shows both visuals
 - "ServiceSection" gained "follow" mode
