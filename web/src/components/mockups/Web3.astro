@@ -1,0 +1,170 @@
+---
+/*
+  Web3-Infrastruktur und Anwendungen: a light console window. Left, on a dark inset, one asset on its way through
+  four stations (API request, payment, confirmation on chain, delivery): a token moves down the rail, the
+  confirmations fill three pips, and below the chain grows by one block per 1.6 s; the block that carries the
+  transaction is filled. Right the log of API calls and webhooks, newest line at the bottom. Foot: counters.
+  Black, white and grey only. Shared pure functions: web3-model.js.
+  The markup is the reduced-motion and no-JS frame: pass 0 at 4.8 s, two of three confirmations.
+*/
+import { NEED, PER_PASS, SLOTS, STRIP, TICKS, asset, carriesTx, confirmations, line, mod } from './web3-model.js';
+
+const { t } = Astro.props;
+const m = t.mockups.web3;
+
+const AT = 2;
+const CONFIRMED = 2;
+const LAST_LINE = 2;
+const LAST_BLOCK = 3;
+
+const now = asset(m, 0);
+const states = m.stations.map((_, index) => (index < AT ? 'done' : index === AT ? 'active' : 'todo'));
+const values = m.stations.map((station, index) => (index < AT ? station.done : index === AT ? confirmations(m, CONFIRMED) : ''));
+const rows = Array.from({ length: SLOTS + 1 }, (_, index) => {
+  const n = index <= LAST_LINE ? index : index - (SLOTS + 1);
+  return { ...line(m, n), slot: SLOTS - 1 - (LAST_LINE - n), latest: n === LAST_LINE };
+});
+const blocks = Array.from({ length: STRIP + 1 }, (_, index) => {
+  const block = LAST_BLOCK - mod(LAST_BLOCK - index, STRIP + 1);
+  return { slot: STRIP - 1 - (LAST_BLOCK - block), tx: carriesTx(block) };
+});
+const model = JSON.stringify({
+  asset: m.asset, projects: m.projects, hashes: m.hashes, stations: m.stations, confirmations: m.confirmations, lines: m.lines, base: m.base,
+});
+---
+<div class="w3" data-mockup="web3" data-model={model}>
+  <div class="w3-win mock-light">
+    <div class="mock-bar label"><span>{m.context}</span></div>
+    <div class="w3-cols">
+      <div class="w3-flow mock-dark">
+        <p class="w3-head"><b data-name>{now.name}</b><small data-meta>{now.project}</small></p>
+        <div class="w3-path" style={`--at:${AT};--confs:${CONFIRMED}`}>
+          <i class="w3-rail" aria-hidden="true"><i></i></i>
+          <ol class="w3-steps">
+            {m.stations.map((station, index) => (
+              <li data-state={states[index]} style={`--i:${index}`}>
+                <i class="w3-dot" aria-hidden="true"></i>
+                <b>{station.name}</b>
+                <small><span data-value>{values[index]}</span>{index === AT && <span class="w3-confs" aria-hidden="true">{Array.from({ length: NEED }, (_, k) => <i style={`--k:${k}`}></i>)}</span>}</small>
+              </li>
+            ))}
+          </ol>
+          <i class="w3-token" aria-hidden="true"></i>
+        </div>
+        <div class="w3-chain">
+          <p class="label">{m.block} <b data-block>{m.base.block + LAST_BLOCK}</b></p>
+          <div class="w3-strip" aria-hidden="true">
+            {blocks.map((block) => <i class:list={['w3-block', block.tx && 'is-tx', block.slot < 0 && 'is-out']} style={`--slot:${block.slot}`}></i>)}
+          </div>
+        </div>
+      </div>
+      <div class="w3-side">
+        <p class="w3-h label"><span>{m.log}</span><span>{m.logNote}</span></p>
+        <ol class="w3-log">
+          {rows.map((row) => (
+            <li class:list={['w3-line', row.slot < 0 && 'is-out', row.latest && 'is-new']} style={`--slot:${row.slot}`}>
+              <span class="w3-tag label" data-tag>{row.tag}</span>
+              <span class="w3-text"><b data-text>{row.text}</b><small data-sub>{row.sub}</small></span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+    <div class="w3-foot">
+      <div><small>{m.counters.requested}</small><b data-count="requested">{m.base.count + 1}</b></div>
+      <div><small>{m.counters.confirmed}</small><b data-count="confirmed">{m.base.count}</b></div>
+      <div><small>{m.counters.delivered}</small><b data-count="delivered">{m.base.count}</b></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { web3 } from './web3.js';
+
+  document.querySelectorAll('[data-mockup="web3"]').forEach(web3);
+</script>
+
+<style is:global>
+.w3{container-type:inline-size}
+.w3-win{--small:max(11px, .86em);display:flex;flex-direction:column;aspect-ratio:4 / 3;overflow:hidden;border-radius:var(--radius);padding:clamp(18px, 3.8cqw, 40px);font-size:clamp(12px, 1.72cqw, 17.5px);line-height:1.3;box-shadow:0 44px 80px -42px rgba(12,18,48,.3)}
+.w3 .mock-bar{border-bottom:0;padding-bottom:clamp(14px, 2.2cqw, 24px)}
+.w3-cols{flex:1;min-height:0;display:grid;grid-template-columns:44% minmax(0,1fr);gap:clamp(16px, 3cqw, 32px)}
+
+.w3-flow{display:flex;flex-direction:column;min-height:0;border-radius:calc(var(--radius) * .7);padding:1.2em 1.3em 1.3em;background:radial-gradient(rgba(238,240,246,.07) 1px, transparent 1.5px) 0 0 / 16px 16px,linear-gradient(160deg, #1B1D22 0%, #0E0F12 60%, #08090B 100%)}
+.w3-head{display:flex;justify-content:space-between;align-items:baseline;gap:1em;padding-bottom:1em;border-bottom:1px solid var(--m-rule);white-space:nowrap;transition:opacity var(--t-fast) ease}
+.w3-head b{font-size:1.2em;font-weight:600;letter-spacing:-.02em}
+.w3-head small{font-size:var(--small);color:var(--m-muted)}
+
+.w3-path{position:relative;flex:1;min-height:0;margin:.5em 0;container-type:size}
+.w3-steps{display:grid;grid-template-rows:repeat(4,1fr);height:100%}
+.w3-steps li{position:relative;display:flex;flex-direction:column;justify-content:center;gap:.15em;min-width:0;padding-left:2.5em}
+.w3-steps b{font-weight:600;letter-spacing:-.01em;transition:opacity var(--t-fast) ease}
+.w3-steps small{display:flex;align-items:center;gap:.7em;min-height:1.3em;font-size:var(--small);color:var(--m-muted);white-space:nowrap;transition:opacity var(--t-fast) ease}
+.w3-steps li[data-state="todo"] b{opacity:.42}
+.w3-steps li[data-state="active"] small{color:var(--m-fg)}
+.w3-dot{position:absolute;left:calc(.75em - 4.5px);top:calc(50% - 4.5px);width:9px;height:9px;border-radius:50%;background:#16181D;box-shadow:inset 0 0 0 1px rgba(238,240,246,.4);transition:background-color var(--t-fast),box-shadow var(--t-fast)}
+.w3-steps li[data-state="done"] .w3-dot{background:var(--m-fg);box-shadow:inset 0 0 0 1px var(--m-fg)}
+.w3-rail{position:absolute;left:calc(.75em - .5px);top:12.5%;bottom:12.5%;width:1px;background:rgba(238,240,246,.18)}
+.w3-rail i{position:absolute;inset:0;background:var(--m-fg);transform-origin:50% 0;transform:scaleY(calc(var(--at) / 3));transition:transform .4s var(--ease)}
+.w3-token{position:absolute;left:0;top:-.75em;width:1.5em;height:1.5em;border-radius:.38em;background:var(--m-fg);box-shadow:0 0 0 4px rgba(238,240,246,.12);transform:translateY(calc((var(--at) + .5) * 25cqh));transition:transform .4s var(--ease),opacity var(--t-fast) ease}
+.w3-token::after{content:"";position:absolute;inset:.36em;border-radius:.14em;box-shadow:inset 0 0 0 1.5px #14161B}
+.w3-confs{display:inline-flex;gap:3px}
+.w3-confs i{width:6px;height:6px;border-radius:50%;background:var(--m-fg);opacity:calc(.22 + .78 * clamp(0, var(--confs) - var(--k), 1));transition:opacity var(--t-fast)}
+.w3-steps li[data-state="todo"] .w3-confs{opacity:0}
+.w3-flow.is-swap :is(.w3-head, .w3-token, .w3-steps small){opacity:0}
+
+.w3-chain{padding-top:1em;border-top:1px solid var(--m-rule)}
+.w3-chain p{color:var(--m-muted);white-space:nowrap}
+.w3-chain p b{font-weight:inherit;color:var(--m-fg);font-variant-numeric:tabular-nums}
+.w3-strip{--g:6px;--w:calc((100cqw - 5 * var(--g)) / 6);position:relative;height:2.3em;margin-top:.8em;overflow:hidden;container-type:inline-size;-webkit-mask-image:linear-gradient(to right, transparent 0, #000 22%);mask-image:linear-gradient(to right, transparent 0, #000 22%)}
+.w3-strip::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(238,240,246,.22)}
+.w3-block{position:absolute;left:0;top:0;bottom:0;width:var(--w);display:grid;place-items:center;transform:translateX(calc(var(--slot) * (var(--w) + var(--g))));transition:transform var(--t-move) var(--ease),opacity var(--t-fast) ease}
+.w3-block::before{content:"";height:100%;aspect-ratio:1;max-width:100%;border-radius:.3em;background:#16181D;box-shadow:inset 0 0 0 1px rgba(238,240,246,.42);transition:background-color var(--t-fast)}
+.w3-block.is-tx::before{background:var(--m-fg);box-shadow:none}
+.w3-block.is-out{opacity:0}
+.w3-block.is-off,.w3-line.is-off{transition:none}
+
+.w3-side{display:flex;flex-direction:column;min-width:0;min-height:0}
+.w3-h{display:flex;justify-content:space-between;gap:1em;padding-bottom:.9em;border-bottom:1px solid var(--m-rule);color:var(--m-muted);white-space:nowrap}
+.w3-h span:first-child{color:var(--m-fg)}
+.w3-log{position:relative;flex:1;min-height:0;overflow:hidden}
+.w3-line{position:absolute;left:0;right:0;top:0;height:20%;display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:.8em;align-items:center;border-bottom:1px solid var(--m-rule);transform:translateY(calc(var(--slot) * 100%));transition:transform var(--t-move) var(--ease),opacity var(--t-fast) ease}
+.w3-line.is-out{opacity:0}
+.w3-tag{font-size:max(10.5px, .74em);color:var(--m-muted)}
+.w3-text{display:grid;gap:.12em;min-width:0;opacity:.55;transition:opacity var(--t-move) ease}
+.w3-line.is-new .w3-text{opacity:1}
+.w3-line.is-new .w3-tag{color:var(--m-fg)}
+.w3-text b{font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.w3-text small{font-size:var(--small);color:var(--m-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.w3-foot{display:grid;grid-template-columns:44% 1fr 1fr;gap:clamp(16px, 3cqw, 32px);padding-top:clamp(14px, 2.4cqw, 26px)}
+.w3-foot small{display:block;color:var(--m-muted);font-size:var(--small);margin-bottom:5px}
+.w3-foot b{font-size:clamp(22px, 3.7cqw, 40px);font-weight:500;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.js .w3-win{opacity:0;transform:translateY(56px);transition:transform var(--t-stage) var(--ease) .1s,opacity var(--t-move) ease .1s}
+.js .is-in .w3-win{opacity:1;transform:none}
+.js .w3-steps li{opacity:0;transition:opacity var(--t-move) ease calc(500ms + var(--i) * 140ms)}
+.js .is-in .w3-steps li{opacity:1}
+.js :is(.w3-rail, .w3-chain, .w3-log, .w3-foot){opacity:0;transition:opacity var(--t-enter) ease .9s}
+.js .is-in :is(.w3-rail, .w3-chain, .w3-log, .w3-foot){opacity:1}
+
+@container (min-width:900px){
+  .w3-win{aspect-ratio:3 / 2}
+}
+@container (max-width:620px){
+  .w3-win{aspect-ratio:auto;font-size:clamp(12.5px, 3.9cqw, 15px)}
+  .w3-cols{display:block;flex:none}
+  .w3-path{flex:none;height:15em}
+  .w3-side{margin-top:1.3em}
+  .w3-log{flex:none;height:18.5em}
+  .w3-foot{grid-template-columns:repeat(3,1fr);gap:10px}
+  .w3-foot b{font-size:clamp(22px, 7cqw, 30px)}
+}
+@media (max-width:760px){
+  .w3-win{--small:max(10px, .84em)}
+  .w3-tag{font-size:max(10px, .74em)}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .w3-win,.js .w3-steps li,.js :is(.w3-rail, .w3-chain, .w3-log, .w3-foot),.w3-head,.w3-steps b,.w3-steps small,.w3-dot,.w3-rail i,.w3-token,.w3-confs i,.w3-block,.w3-block::before,.w3-line,.w3-text{transition:none}
+}
+</style>

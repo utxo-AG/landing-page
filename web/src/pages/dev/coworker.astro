@@ -5,11 +5,11 @@ import ServiceSection from '../../components/ServiceSection.astro';
 import CoWorker from '../../components/mockups/CoWorker.astro';
 import t from '../../i18n/de/index.js';
 
-const service = t.services.find((entry) => entry.id === 'agentic-coworker');
+const service = t.services.find((entry) => entry.id === 'managed-agents').second;
 ---
 <Base t={t}>
   <main>
-    <ServiceSection service={service} layout="mockup-right">
+    <ServiceSection service={service} layout="mockup-right" follow>
       <CoWorker t={t} />
     </ServiceSection>
   </main>

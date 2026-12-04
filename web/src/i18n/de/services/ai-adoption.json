@@ -37,7 +37,7 @@
   "example": {
     "title": "Ein Use Case, auf einer Seite beurteilt",
     "text": "Ein Beispiel: Ein Maschinenbauunternehmen möchte Angebote schneller erstellen. Der Steckbrief hält fest, wie der Prozess heute läuft, welche Daten vorhanden sind, wer beteiligt ist und wo weiterhin ein Mensch entscheidet. Die Schätzung nennt eine Bandbreite und die Annahmen dahinter.",
-    "note": "Aus dem Steckbrief ergibt sich auch die Form der Lösung: eine KI-Automation, ein Agentic CoWorker im Team, ein Managed Agent oder individuelle Software."
+    "note": "Aus dem Steckbrief ergibt sich auch die Form der Lösung: eine KI-Automation, ein KI-CoWorker im Team, ein Managed Agent oder individuelle Software."
   },
   "project": {
     "title": "So läuft ein Projekt",
@@ -119,7 +119,7 @@
     },
     {
       "q": "Wie geht es nach dem ersten Use Case weiter?",
-      "a": "Die Roadmap enthält die nächsten Use Cases. Je nach Aufgabe werden daraus KI-Automationen, Agentic CoWorker oder Managed Agents. Entstehen viele Agenten, lohnt sich eine gemeinsame Grundlage, auf der sie in Serie entwickelt und betrieben werden."
+      "a": "Die Roadmap enthält die nächsten Use Cases. Je nach Aufgabe werden daraus KI-Automationen, KI-CoWorker oder Managed Agents. Entstehen viele Agenten, lohnt sich eine gemeinsame Grundlage, auf der sie in Serie entwickelt und betrieben werden."
     }
   ],
   "board": {
@@ -532,7 +532,7 @@
         ],
         "recommendation": {
           "text": "Zweite Welle",
-          "form": "Umsetzung als Agentic CoWorker im Serviceteam"
+          "form": "Umsetzung als KI-CoWorker im Serviceteam"
         }
       }
     ]
@@ -592,7 +592,7 @@
       },
       {
         "name": "Reklamationsbearbeitung",
-        "form": "Agentic CoWorker",
+        "form": "KI-CoWorker",
         "estimate": "ca. 4 Monate",
         "team": "Qualität",
         "wave": 1,

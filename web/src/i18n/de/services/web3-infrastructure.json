@@ -1,0 +1,344 @@
+{
+  "title": "Web3-Entwicklung, Tokenisierung und Blockchain-Infrastruktur | utxo AG",
+  "description": "utxo AG entwickelt und betreibt Web3-Infrastruktur und Anwendungen: Tokenisierung, Payments, Smart Contracts und dApps, Nodes und APIs, bis zum No-Code-Tool.",
+  "tagline": "Web3-Entwicklung, Tokenisierung und Blockchain-Infrastruktur für Unternehmen",
+  "lede": "Wir entwickeln und betreiben Web3-Infrastruktur und Anwendungen, von Nodes und APIs bis zum No-Code-Tool. Dazu gehören der vollständige NMKR Stack und Masumi.",
+  "faq": [
+    {
+      "q": "Entwickeln Sie nur mit dem NMKR Stack?",
+      "a": "Nein. Der NMKR Stack ist unsere eigene Grundlage und oft ein kurzer Weg, weil vieles schon vorhanden ist. Wo ein Vorhaben etwas anderes braucht, entwickeln wir es individuell."
+    },
+    {
+      "q": "Müssen unsere Systeme direkt mit einer Blockchain arbeiten?",
+      "a": "Nein. Ihre Systeme sprechen mit einer API und erhalten Ereignisse als Webhook zurück. Nodes, Transaktionen und Bestätigungen liegen dahinter."
+    },
+    {
+      "q": "Was hat Web3 mit KI-Agenten zu tun?",
+      "a": "Agenten, die selbstständig Aufgaben vergeben und annehmen, müssen einander finden, sich ausweisen und bezahlen können. Dafür gibt es Masumi: die dezentrale Infrastruktur, über die KI-Agenten sich finden, ausweisen und bezahlen. Masumi ist gemeinsam mit der Serviceplan Group entwickelt und wird gemeinsam betrieben. utxo AG verantwortet Technologie und Hosting."
+    },
+    {
+      "q": "Wer betreibt die Infrastruktur?",
+      "a": "Das legen wir je Projekt mit Ihnen fest. utxo AG kann Nodes, Schnittstellen und Anwendungen betreiben und überwachen. Auch das Hosting richtet sich nach Ihren Anforderungen."
+    },
+    {
+      "q": "Wie lange dauert ein Projekt?",
+      "a": "Das hängt vom Vorhaben ab. Eine Ausgabe über vorhandene Tools ist schneller umgesetzt als eine eigene Anwendung mit Smart Contracts. Eine Einschätzung erhalten Sie nach dem ersten Gespräch und dem Konzept."
+    },
+    {
+      "q": "Welche rechtlichen Fragen sind vorab zu klären?",
+      "a": "Tokenisierung und Zahlungen können regulatorische Fragen berühren, je nach Asset, Land und Geschäftsmodell. utxo AG leistet keine Rechtsberatung. Wir empfehlen, diese Fragen früh mit Ihrer Rechtsberatung zu klären, und setzen die Vorgaben technisch um."
+    }
+  ],
+  "scope": {
+    "title": "Was wir übernehmen",
+    "text": "Einzelne Teile oder den ganzen Stack. Was wir entwickeln, können wir auch betreiben.",
+    "points": [
+      {
+        "name": "Tokenisierung",
+        "text": "Digitale Assets anlegen, ausgeben und verwalten, einzeln oder in grosser Zahl, über eine API oder ein No-Code-Tool.",
+        "tag": "Assets"
+      },
+      {
+        "name": "Payments",
+        "text": "Zahlungen annehmen und zuordnen, verbunden mit der Ausgabe eines Assets oder für sich. Dazu gehört x402, das offene Protokoll für Zahlungen direkt über HTTP, etwa zwischen KI-Agenten und Diensten.",
+        "tag": "Zahlung"
+      },
+      {
+        "name": "Smart Contracts und dApps",
+        "text": "Regeln, die on-chain ausgeführt werden, und die Anwendungen, über die Ihre Kunden oder Ihr Team sie nutzen.",
+        "tag": "Logik und Oberfläche"
+      },
+      {
+        "name": "Nodes und APIs",
+        "text": "Die Infrastruktur dahinter: Nodes, Schnittstellen und Überwachung. Ihre Systeme sprechen mit einer API, nicht direkt mit der Blockchain.",
+        "tag": "Infrastruktur"
+      }
+    ],
+    "visual": {
+      "label": "Animierte Beispielansicht eines Smart Contracts: Zahlung und Asset werden hinterlegt, drei Regeln werden geprüft. Sind sie erfüllt, werden Asset und Zahlung getauscht. Weicht der Betrag ab, erhalten beide Seiten zurück, was sie hinterlegt haben.",
+      "context": "Smart Contract · Zahlung gegen Asset",
+      "parties": {
+        "buyer": "Käufer",
+        "contract": "Smart Contract",
+        "seller": "Anbieter"
+      },
+      "tokens": {
+        "payment": "Zahlung",
+        "asset": "Asset"
+      },
+      "rulesLabel": "Regeln im Contract",
+      "rules": [
+        "Betrag stimmt",
+        "Asset ist hinterlegt",
+        "Frist eingehalten"
+      ],
+      "resultLabel": "Ergebnis",
+      "states": {
+        "open": {
+          "buyer": "sendet die Zahlung",
+          "contract": "wartet auf beide Seiten",
+          "seller": "stellt das Asset bereit"
+        },
+        "held": {
+          "buyer": "Zahlung hinterlegt",
+          "contract": "prüft die Regeln",
+          "seller": "Asset hinterlegt"
+        }
+      },
+      "cases": [
+        {
+          "name": "Fall 1 · Regeln erfüllt",
+          "checks": [
+            true,
+            true,
+            true
+          ],
+          "buyer": "Asset erhalten",
+          "contract": "ausgeführt",
+          "seller": "Zahlung erhalten",
+          "result": "Das Asset geht an den Käufer, die Zahlung an den Anbieter."
+        },
+        {
+          "name": "Fall 2 · Betrag weicht ab",
+          "checks": [
+            false,
+            true,
+            true
+          ],
+          "buyer": "Zahlung zurück",
+          "contract": "nicht ausgeführt",
+          "seller": "Asset zurück",
+          "result": "Beide Seiten erhalten zurück, was sie hinterlegt haben."
+        }
+      ]
+    }
+  },
+  "stack": {
+    "title": "Ein Stack, vier Ebenen",
+    "text": "Infrastruktur, API, No-Code-Tools und Anwendungen greifen ineinander. Der NMKR Stack ist das Beispiel dafür: No-Code-Toolsets, API und Infrastruktur für Tokenisierung und Payments, von utxo AG entwickelt.",
+    "visual": {
+      "label": "Animiertes Schaubild: Vier Ebenen eines Web3-Stacks, von unten nach oben Infrastruktur, API, No-Code-Tools und Anwendungen. Die unteren drei bilden den NMKR Stack, darauf setzt Ihre Anwendung auf.",
+      "layer": "Ebene",
+      "example": "Am Beispiel NMKR",
+      "own": "NMKR Stack",
+      "yours": "Ihre Anwendung",
+      "layers": [
+        {
+          "name": "Infrastruktur",
+          "items": [
+            "Nodes",
+            "Smart Contracts",
+            "Überwachung"
+          ],
+          "text": "Nodes, Smart Contracts und Überwachung: die Grundlage, auf der alles andere läuft.",
+          "example": "Infrastruktur für Tokenisierung und Payments"
+        },
+        {
+          "name": "API",
+          "items": [
+            "Ausgabe",
+            "Zahlung",
+            "Abfrage",
+            "Webhooks"
+          ],
+          "text": "Eine Schnittstelle für Ausgabe, Zahlung und Abfrage. Ihre Systeme sprechen mit der API, nicht mit der Blockchain.",
+          "example": "API für Tokenisierung und Payments"
+        },
+        {
+          "name": "No-Code-Tools",
+          "items": [
+            "Tokenisierung",
+            "Payments"
+          ],
+          "text": "Oberflächen, in denen Fachabteilungen ohne eigene Entwicklung arbeiten.",
+          "example": "NMKR Studio, das No-Code-Toolset für Tokenisierung"
+        },
+        {
+          "name": "Anwendungen",
+          "items": [
+            "dApps",
+            "Shops",
+            "Portale"
+          ],
+          "text": "dApps, Shops und Portale für Ihre Kunden oder Ihr Team, individuell entwickelt.",
+          "example": "Als NMKR für Unternehmen entwickelt"
+        }
+      ]
+    }
+  },
+  "project": {
+    "title": "So läuft ein Projekt",
+    "text": "Am Anfang steht die Frage, was Web3 in Ihrem Vorhaben leisten soll und was nicht. Danach folgt die Umsetzung in überschaubaren Schritten. Wie lange sie dauert, hängt vom Vorhaben ab.",
+    "steps": [
+      {
+        "name": "Ziel und Konzept",
+        "text": "Wir klären mit Ihnen, was tokenisiert oder abgewickelt werden soll, wer es nutzt und welche Vorgaben gelten.",
+        "note": "Konzept"
+      },
+      {
+        "name": "Architektur",
+        "text": "Wir legen fest, was on-chain läuft, was in Ihren Systemen bleibt und wie beides verbunden wird.",
+        "note": "Architektur"
+      },
+      {
+        "name": "Entwicklung",
+        "text": "Wir entwickeln Smart Contracts, Schnittstellen und Oberflächen und zeigen Ihnen regelmässig den Stand.",
+        "note": "Lauffähige Stände"
+      },
+      {
+        "name": "Test",
+        "text": "Vor dem Start läuft alles in einer Testumgebung ohne echte Werte. Den Start geben Sie frei.",
+        "note": "Ihre Freigabe"
+      },
+      {
+        "name": "Betrieb",
+        "text": "Auf Wunsch betreiben und überwachen wir Infrastruktur und Anwendung und entwickeln sie weiter.",
+        "note": "Hosting nach Ihren Anforderungen"
+      }
+    ]
+  },
+  "integration": {
+    "title": "Einbindung in Ihre Systeme",
+    "text": "Ihre Systeme müssen keine Blockchain kennen. Sie sprechen mit einer API und erhalten Ereignisse als Webhook zurück. Was angebunden wird, legen wir gemeinsam fest.",
+    "points": [
+      {
+        "name": "API",
+        "text": "Ausgabe, Zahlung und Abfrage über eine Schnittstelle, zum Beispiel aus Shop, ERP oder Kundenportal.",
+        "tag": "Anfrage"
+      },
+      {
+        "name": "Webhooks",
+        "text": "Ereignisse wie eine eingegangene Zahlung oder eine bestätigte Transaktion gehen an Ihre Systeme zurück.",
+        "tag": "Ereignis"
+      },
+      {
+        "name": "No-Code-Tool",
+        "text": "Wo keine Anbindung nötig ist, arbeiten Fachabteilungen direkt in einer Oberfläche.",
+        "tag": "Ohne Entwicklung"
+      },
+      {
+        "name": "Hosting",
+        "text": "Wo Infrastruktur und Anwendung laufen, legen wir je Projekt nach Ihren Anforderungen fest.",
+        "tag": "Je Projekt"
+      }
+    ],
+    "visual": {
+      "label": "Animierte Beispielansicht mit Beispieldaten: Shop, ERP und Kundenportal sind über eine API angebunden. Anfragen gehen an die API, Ereignisse kommen als Webhook zurück.",
+      "context": "Anbindung · API und Webhooks",
+      "systems": "Ihre Systeme",
+      "api": "API",
+      "kinds": {
+        "out": "Anfrage",
+        "in": "Webhook"
+      },
+      "list": [
+        "Shop",
+        "ERP",
+        "Kundenportal"
+      ],
+      "events": [
+        {
+          "system": 0,
+          "dir": "out",
+          "call": "POST /v1/assets",
+          "fields": [
+            {
+              "k": "Projekt",
+              "v": "Projekt A"
+            },
+            {
+              "k": "Asset",
+              "v": "Asset 0412"
+            },
+            {
+              "k": "Bestellung",
+              "v": "B-2087"
+            }
+          ],
+          "result": "201 · angelegt"
+        },
+        {
+          "system": 1,
+          "dir": "in",
+          "call": "payment.received",
+          "fields": [
+            {
+              "k": "Asset",
+              "v": "Asset 0412"
+            },
+            {
+              "k": "Bestellung",
+              "v": "B-2087"
+            },
+            {
+              "k": "Zahlung",
+              "v": "eingegangen"
+            }
+          ],
+          "result": "an ERP zugestellt"
+        },
+        {
+          "system": 0,
+          "dir": "in",
+          "call": "asset.delivered",
+          "fields": [
+            {
+              "k": "Asset",
+              "v": "Asset 0412"
+            },
+            {
+              "k": "Transaktion",
+              "v": "a3f9…c21e"
+            },
+            {
+              "k": "Status",
+              "v": "on-chain bestätigt"
+            }
+          ],
+          "result": "an Shop zugestellt"
+        },
+        {
+          "system": 2,
+          "dir": "out",
+          "call": "GET /v1/assets/0412",
+          "fields": [
+            {
+              "k": "Status",
+              "v": "ausgeliefert"
+            },
+            {
+              "k": "Transaktion",
+              "v": "a3f9…c21e"
+            },
+            {
+              "k": "Block",
+              "v": "2843"
+            }
+          ],
+          "result": "200 · gefunden"
+        }
+      ]
+    }
+  },
+  "reference": {
+    "title": "Im Einsatz: NMKR und Masumi.",
+    "nmkr": {
+      "studio": {
+        "name": "NMKR Studio",
+        "text": "Das No-Code-Toolset für Tokenisierung.",
+        "tag": "No-Code"
+      },
+      "link": {
+        "text": "Zu NMKR",
+        "href": "https://www.nmkr.io"
+      }
+    },
+    "masumi": {
+      "partner": "Partnerschaft",
+      "link": {
+        "text": "Zu Masumi",
+        "href": "https://www.masumi.network"
+      }
+    }
+  }
+}

@@ -3,7 +3,7 @@
 import { teamOf } from './team.js';
 
 const { t } = Astro.props;
-const c = t.servicePages['agentic-coworker'].integration;
+const c = t.servicePages['managed-agents'].coworker.integration;
 const { team, lena } = teamOf(t);
 /* c.states: new, taken on, in work (accent), for review (a person decides) */
 const STATE_CLASS = [null, null, 'acp-ch-run', 'is-human'];

@@ -18,10 +18,11 @@ map {path} {legacy} {
 	~^/index(\.en)?(\.html)?$                       /en
 	~^/index\.de(\.html)?$                          /de
 	~^/(de|en)/index(\.html)?$                       /${1}
-	~^/agents(\.en)?(\.html)?$                      /en/agentic-coworker
-	~^/agents\.de(\.html)?$                         /de/agentic-coworker
-	~^/de/ki-coworker(/.*)?$                         /de/agentic-coworker
-	~^/en/ai-coworker(/.*)?$                         /en/agentic-coworker
+	~^/agents(\.en)?(\.html)?$                      /en/managed-agents
+	~^/agents\.de(\.html)?$                         /de/managed-agents
+	~^/(de|en)/agentic-coworker$                      /${1}/managed-agents#coworker
+	~^/de/ki-coworker(/.*)?$                         /de/managed-agents
+	~^/en/ai-coworker(/.*)?$                         /en/managed-agents
 	~^/call_assistant(\.html)?$                      /en/ai-automation
 	~^/call_assistant\.de(\.html)?$                 /de/ki-automationen
 	~^/de/ki-telefonassistent$                       /de/ki-automationen
@@ -30,10 +31,10 @@ map {path} {legacy} {
 	~^/doc_indexer\.de(\.html)?$                    /de/software-development
 	~^/de/doc-indexer$                               /de/software-development
 	~^/en/doc-indexer$                               /en/software-development
-	~^/comparison(\.en)?(\.html)?$                  /en/agentic-coworker
+	~^/comparison(\.en)?(\.html)?$                  /en/managed-agents
 	~^/comparison\.de(\.html)?$                     /de/wissen/copilot-oder-ki-coworker
 	~^/de/coworker-vs-copilot$                       /de/wissen/copilot-oder-ki-coworker
-	~^/en/coworker-vs-copilot$                       /en/agentic-coworker
+	~^/en/coworker-vs-copilot$                       /en/managed-agents
 	~^/ai-in-business(\.en)?(\.html)?$              /en/ai-adoption
 	~^/ai-in-business\.de(\.html)?$                 /de/ai-adoption
 	~^/de/ki-im-unternehmen$                         /de/ai-adoption
@@ -42,10 +43,10 @@ map {path} {legacy} {
 	~^/eu-ai-act\.de(\.html)?$                      /de/ai-adoption
 	~^/de/eu-ai-act$                                 /de/ai-adoption
 	~^/en/eu-ai-act$                                 /en/ai-adoption
-	~^/ai-customer-acquisition(\.html)?$             /en/agentic-coworker
-	~^/ai-customer-acquisition\.de(\.html)?$        /de/agentic-coworker
-	~^/de/kundenakquise-mit-ki$                      /de/agentic-coworker
-	~^/en/ai-customer-acquisition$                   /en/agentic-coworker
+	~^/ai-customer-acquisition(\.html)?$             /en/managed-agents
+	~^/ai-customer-acquisition\.de(\.html)?$        /de/managed-agents
+	~^/de/kundenakquise-mit-ki$                      /de/managed-agents
+	~^/en/ai-customer-acquisition$                   /en/managed-agents
 	~^/press(\.html)?$                               /en/press
 	~^/press\.de(\.html)?$                          /de/presse
 	~^/imprint(\.html)?$                             /en/imprint

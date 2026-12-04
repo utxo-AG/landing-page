@@ -1,4 +1,4 @@
-import { register } from '../../../motion/loop.js';
+import { register } from '../../../../motion/loop.js';
 
 /*
   Role profile, one pass = 12 s = three access requests of 4 s, all times on the 0.4 s grid.

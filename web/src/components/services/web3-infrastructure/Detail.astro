@@ -1,0 +1,74 @@
+---
+/*
+  Web3-Infrastruktur und Anwendungen, the blocks of the detail page (between the hero and the FAQ of ServicePage):
+    1 what we take on     split, visual "Contract" (a smart contract: payment against asset), then the scope as points
+    2 one stack           dark, wide, visual "Stack" (four layers, the NMKR stack as the example)
+    3 how a project runs  wide, the steps
+    4 integration         flip, visual "Hooks" (requests to the API, webhooks back), then the points
+    5 reference           split, NMKR and Masumi; names, texts and figures come from t.references (site.json)
+  Copy and sample data: i18n/<lang>/services/web3-infrastructure.json. Class prefix of this folder: w3p-.
+*/
+import Block from '../../sp/Block.astro';
+import Points from '../../sp/Points.astro';
+import Steps from '../../sp/Steps.astro';
+import Contract from './Contract.astro';
+import Stack from './Stack.astro';
+import Hooks from './Hooks.astro';
+import { formatNumber } from '../../../page/format.js';
+
+const { t } = Astro.props;
+const page = t.servicePages['web3-infrastructure'];
+const row = (name) => t.references.rows.find((entry) => entry.name === name);
+const nmkr = row('NMKR');
+const masumi = row('Masumi');
+const figures = nmkr.figures.map((figure) => ({ name: `${formatNumber(figure.value, t.number, figure.decimals)}${figure.suffix}`, text: figure.label }));
+---
+<Block title={page.scope.title} text={page.scope.text} layout="split">
+  <Contract v={page.scope.visual} />
+  <div class="w3p-gap"><Points items={page.scope.points} /></div>
+</Block>
+<Block title={page.stack.title} text={page.stack.text} layout="wide" surface="dark">
+  <Stack v={page.stack.visual} />
+</Block>
+<Block title={page.project.title} text={page.project.text} layout="wide">
+  <Steps items={page.project.steps} />
+</Block>
+<Block title={page.integration.title} text={page.integration.text} layout="flip">
+  <Hooks v={page.integration.visual} />
+  <div class="w3p-gap"><Points items={page.integration.points} /></div>
+</Block>
+<Block title={page.reference.title} layout="split">
+  <div class="w3p-ref">
+    <p class="w3p-ref-name label sp-rise" style="--i:1"><span>{nmkr.name}</span><span>{nmkr.tag}</span></p>
+    <p class="w3p-ref-text sp-rise" style="--i:2">{nmkr.text}</p>
+    <p class="w3p-ref-link sp-rise" style="--i:3"><a class="pill pill--talk" href={page.reference.nmkr.link.href} target="_blank" rel="noopener">{page.reference.nmkr.link.text} <span aria-hidden="true">↗</span></a></p>
+    <div class="w3p-ref-points"><Points items={[page.reference.nmkr.studio, ...figures]} /></div>
+  </div>
+  <div class="w3p-ref">
+    <p class="w3p-ref-name label sp-rise" style="--i:1"><span>{masumi.name}</span><span>{t.references.lead.name}</span></p>
+    <p class="w3p-ref-text sp-rise" style="--i:2">{masumi.text}</p>
+    <p class="w3p-ref-link sp-rise" style="--i:3"><a class="pill pill--talk" href={page.reference.masumi.link.href} target="_blank" rel="noopener">{page.reference.masumi.link.text} <span aria-hidden="true">↗</span></a></p>
+    <div class="w3p-ref-points"><Points items={[{ name: page.reference.masumi.partner, text: t.references.lead.text }]} /></div>
+  </div>
+</Block>
+
+<style is:global>
+.w3p-gap{margin-top:clamp(40px, 5vw, 80px)}
+.w3p-faces{display:grid}
+.w3p-faces > *{grid-area:1 / 1;min-width:0}
+.w3p-face{opacity:0;transform:translateY(.5em);transition:opacity var(--t-fast) ease,transform 0s var(--t-fast)}
+.w3p-face.is-on{opacity:1;transform:none;transition:opacity var(--t-move) ease .15s,transform var(--t-move) var(--ease) .15s}
+
+.w3p-ref + .w3p-ref{margin-top:clamp(64px, 8vw, 128px)}
+.w3p-ref-name{display:flex;gap:14px;color:var(--muted);margin-bottom:clamp(14px, 1.4vw, 22px)}
+.w3p-ref-name span:first-child{color:var(--fg)}
+.w3p-ref-text{max-width:24em;font-size:clamp(21px, 2.2vw, 34px);line-height:1.15;letter-spacing:-.035em}
+.w3p-ref-link{margin-top:clamp(20px, 2.2vw, 32px)}
+.w3p-ref-points{margin-top:clamp(32px, 3.6vw, 56px)}
+@media (min-width:1001px){
+  .w3p-ref-points .sp-points li{grid-template-columns:minmax(0,7fr) minmax(0,11fr) minmax(0,6fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  .w3p-face,.w3p-face.is-on{transition:none}
+}
+</style>

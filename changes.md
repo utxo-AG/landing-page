@@ -1,10 +1,26 @@
 # Changes
 
+## 88bb640a — 2026-12-04 UTC
+- Merged CoWorker into "Managed Agents"
+- Home shows both visuals
+- "ServiceSection" gained "follow" mode
+- CoWorker chapter on detail page
+- Old CoWorker URLs redirect
+- Added service "web3-infrastructure"
+- Web3 mockup and detail page
+- Updated "ki-agenten-einfuehren" Article 4 wording
+- Article links point to merged page
+- Advisor corrections in three drafts
+- Released three draft articles
+- x402 in Web3 payments
+- Looser "sp-h" line height
+
 ## 55168eac-af1c-439c-8ae5-721fdbf094ec — 2026-11-28 UTC
 - Phones get lite mode
 - Class set in "Base.astro"
 - Showreel dims without blur
 - Reverted 8 GB rule
+- Noted memory open items
 
 ## 673a4868-c06f-4f97-8aed-401b3eac14e9 — 2026-11-26 UTC
 - Open items in SEO plan

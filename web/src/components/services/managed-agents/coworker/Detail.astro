@@ -1,15 +1,15 @@
 ---
-/* Blocks of the service detail page "Agentic CoWorker": scope with the role profile, one task in detail, channels and systems, project steps, reference. */
-import Block from '../../sp/Block.astro';
-import Points from '../../sp/Points.astro';
-import Steps from '../../sp/Steps.astro';
+/* CoWorker chapter of the Managed Agents detail page (content: page.coworker): scope with the role profile, one task in detail, channels and systems, project steps, reference. */
+import Block from '../../../sp/Block.astro';
+import Points from '../../../sp/Points.astro';
+import Steps from '../../../sp/Steps.astro';
 import Profile from './Profile.astro';
 import Lifecycle from './Lifecycle.astro';
 import Channels from './Channels.astro';
 import Onboard from './Onboard.astro';
 
 const { t } = Astro.props;
-const page = t.servicePages['agentic-coworker'];
+const page = t.servicePages['managed-agents'].coworker;
 ---
 <Block title={page.scope.title} text={page.scope.text} layout="split">
   <Profile t={t} />

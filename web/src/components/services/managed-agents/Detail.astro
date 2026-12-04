@@ -3,6 +3,7 @@
   Blocks of the Managed Agents detail page (between hero and FAQ). Content: t.servicePages['managed-agents'].
   Three visuals, each registers its block with motion/loop.js: Ops (what utxo AG takes care of),
   Run (one run step by step, on the dark block), Inbox (approvals and log).
+  Then the CoWorker chapter (#coworker): intro, the CoWorker home mockup and the blocks of coworker/Detail.astro (page.coworker).
 */
 import Block from '../../sp/Block.astro';
 import Points from '../../sp/Points.astro';
@@ -10,9 +11,13 @@ import Steps from '../../sp/Steps.astro';
 import Ops from './Ops.astro';
 import Run from './Run.astro';
 import Inbox from './Inbox.astro';
+import ServiceSection from '../../ServiceSection.astro';
+import CoWorkerMockup from '../../mockups/CoWorker.astro';
+import CoWorker from './coworker/Detail.astro';
 
 const { t } = Astro.props;
 const page = t.servicePages['managed-agents'];
+const service = t.services.find((entry) => entry.id === 'managed-agents');
 ---
 <Block title={page.scope.title} text={page.scope.text} layout="split">
   <Ops v={page.scope.visual} />
@@ -30,6 +35,11 @@ const page = t.servicePages['managed-agents'];
 <Block title={page.integration.title} text={page.integration.text} layout="split">
   <div class="map-points"><Points items={page.integration.items} /></div>
 </Block>
+<Block title={page.coworker.intro.title} text={page.coworker.intro.text} layout="wide" id="coworker" />
+<ServiceSection service={service.second} layout="mockup-right" bare>
+  <CoWorkerMockup t={t} />
+</ServiceSection>
+<CoWorker t={t} />
 
 <style is:global>
 .map-below{margin-top:clamp(40px, 5vw, 80px)}

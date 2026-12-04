@@ -1,4 +1,4 @@
-import { register } from '../../../motion/loop.js';
+import { register } from '../../../../motion/loop.js';
 
 /*
   Task lifecycle, one pass = 24 s = two cases of 12 s, all times on the 0.4 s grid.

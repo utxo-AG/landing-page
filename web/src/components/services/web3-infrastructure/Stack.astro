@@ -1,0 +1,84 @@
+---
+/*
+  Web3, detail page, visual on the dark block: the four layers of a stack as slabs, infrastructure at the bottom,
+  applications on top. A bracket marks the lower three as the NMKR stack and the top one as the client's application.
+  The loop lights one layer after the other from the bottom up; its items light in sequence and the panel on the
+  right shows what the layer does and the NMKR example. The markup is the still and no-JS frame: the first layer.
+*/
+const { v } = Astro.props;
+const count = v.layers.length;
+const number = (index) => String(index + 1).padStart(2, '0');
+---
+<div class="w3p-layers" data-mockup="w3p-stack" role="img" aria-label={v.label} style={`--n:${count};--sel:0`}>
+  <div class="w3p-ly-pile">
+    {v.layers.map((layer, index) => (
+      <div class:list={['w3p-ly sp-rise', index === 0 && 'is-on']} data-f={index} style={`--i:${index + 1};--row:${count - index}`}>
+        <span class="w3p-ly-n label">{number(index)}</span>
+        <b>{layer.name}</b>
+        <span class="w3p-ly-items">{layer.items.map((item, k) => <em class="st" style={`--k:${k}`}>{item}</em>)}</span>
+      </div>
+    ))}
+    <p class="w3p-ly-span w3p-ly-span--yours label sp-rise" style={`--i:${count + 1}`}><i aria-hidden="true"></i><span>{v.yours}</span></p>
+    <p class="w3p-ly-span w3p-ly-span--own label sp-rise" style={`--i:${count + 1}`}><i aria-hidden="true"></i><span>{v.own}</span></p>
+  </div>
+  <div class="w3p-ly-side w3p-faces sp-rise" style={`--i:${count + 2}`}>
+    {v.layers.map((layer, index) => (
+      <div class:list={['w3p-face', index === 0 && 'is-on']} data-f={index}>
+        <p class="w3p-ly-k label">{v.layer} {number(index)}</p>
+        <h3>{layer.name}</h3>
+        <p class="w3p-ly-text">{layer.text}</p>
+        <p class="w3p-ly-ex"><span class="label">{v.example}</span>{layer.example}</p>
+      </div>
+    ))}
+  </div>
+</div>
+
+<script>
+  import { stack } from './stack.js';
+
+  document.querySelectorAll('[data-mockup="w3p-stack"]').forEach(stack);
+</script>
+
+<style is:global>
+.w3p-layers{display:grid;grid-template-columns:minmax(0,9fr) minmax(0,4fr);gap:clamp(28px, 3.6vw, 64px);align-items:center}
+.w3p-ly-pile{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:repeat(var(--n),auto);gap:8px clamp(12px, 1.4vw, 22px)}
+.w3p-ly{grid-column:1;grid-row:var(--row);display:grid;grid-template-columns:2.6em auto minmax(0,1fr);gap:1em;align-items:center;min-height:clamp(64px, 6.4vw, 104px);padding:10px clamp(16px, 1.8vw, 30px);border-radius:calc(var(--radius) * .6);background:rgba(238,240,246,.045);box-shadow:inset 0 0 0 1px rgba(238,240,246,.1);font-size:clamp(14px, 1.2vw, 17.5px)}
+.w3p-ly{position:relative}
+.w3p-ly > *{position:relative}
+.w3p-ly::before{content:"";position:absolute;inset:0;border-radius:inherit;background:rgba(238,240,246,.09);box-shadow:inset 0 0 0 1px rgba(238,240,246,.42);opacity:0;transition:opacity var(--t-move) ease}
+.w3p-ly.is-on::before{opacity:1}
+.w3p-ly-n{color:var(--stage-muted)}
+.w3p-ly b{font-size:clamp(19px, 1.7vw, 26px);font-weight:400;line-height:1.1;letter-spacing:-.03em;opacity:.6;transition:opacity var(--t-move) ease}
+.w3p-ly.is-on b{opacity:1}
+.w3p-ly-items{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+.w3p-ly-items .st{font-size:max(10.5px, .68em);padding:5px 10px;color:var(--stage-muted);transition:background-color var(--t-fast) ease calc(var(--k) * 180ms + 250ms),color var(--t-fast) ease calc(var(--k) * 180ms + 250ms)}
+.w3p-ly.is-on .w3p-ly-items .st{background:rgba(238,240,246,.16);color:var(--stage-fg)}
+.w3p-ly:not(.is-on) .w3p-ly-items .st{transition-delay:0s}
+
+.w3p-ly-span{grid-column:2;display:flex;align-items:center;gap:12px;color:var(--stage-muted)}
+.w3p-ly-span i{flex:none;align-self:stretch;width:9px;margin:6px 0;border:1px solid rgba(238,240,246,.34);border-left:0;border-radius:0 6px 6px 0}
+.w3p-ly-span--yours{grid-row:1}
+.w3p-ly-span--own{grid-row:2 / -1;color:var(--stage-fg)}
+
+.w3p-ly-k{color:var(--stage-muted)}
+.w3p-ly-side h3{margin-top:clamp(10px, 1vw, 16px);font-size:clamp(26px, 3vw, 46px);font-weight:400;line-height:1.02;letter-spacing:-.04em}
+.w3p-ly-text{margin-top:clamp(12px, 1.3vw, 20px);color:var(--stage-muted);font-size:clamp(15px, 1.25vw, 18px);line-height:1.4}
+.w3p-ly-ex{margin-top:clamp(18px, 2vw, 32px);padding-top:clamp(14px, 1.4vw, 20px);border-top:1px solid var(--stage-rule);font-size:clamp(15px, 1.25vw, 18px);line-height:1.35}
+.w3p-ly-ex .label{display:block;margin-bottom:6px;color:var(--stage-muted)}
+
+@media (max-width:1000px){
+  .w3p-layers{display:block}
+  .w3p-ly-side{margin-top:32px}
+}
+@media (max-width:700px){
+  .w3p-ly-pile{gap:6px 10px}
+  .w3p-ly{grid-template-columns:minmax(0,1fr);gap:8px;align-content:center;min-height:92px;padding:14px 16px}
+  .w3p-ly-n{display:none}
+  .w3p-ly-items{justify-content:flex-start;gap:5px}
+  .w3p-ly-items .st{font-size:10px;padding:5px 9px}
+  .w3p-ly-span{gap:8px;width:7.4em;font-size:10px;line-height:1.3}
+}
+@media (prefers-reduced-motion:reduce){
+  .w3p-ly::before,.w3p-ly b,.w3p-ly-items .st{transition:none}
+}
+</style>
