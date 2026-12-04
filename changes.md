@@ -1,6 +1,7 @@
 # Changes
 
 ## 88bb640a — 2026-12-04 UTC
+- Docs: verification results recorded
 - Data Act source added
 - Open facts verified at sources
 - Merged CoWorker into "Managed Agents"
