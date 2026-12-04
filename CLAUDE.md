@@ -8,7 +8,7 @@ Plan for the full home page (structure, six looping mockups, references, closing
 
 ### Current state and how to continue (written 2026-11-24)
 
-Live on utxo.ag: PR 40 (2026-12-04: Managed Agents and CoWorker merged, Web3 service added, all ten Wissen articles published; before it PR 39 of 2026-11-28). `website-2027` and `master` hold the same content; the working tree is clean apart from the untracked, abandoned `site/` and `docs/site-2027-*`. No local server or headless browser is left running.
+Live on utxo.ag: PR 41 (2026-12-04: Data Act regulation added as a source; before it PR 40 of the same day: Managed Agents and CoWorker merged, Web3 service added, all ten Wissen articles published). `website-2027` and `master` hold the same content; the working tree is clean apart from the untracked, abandoned `site/` and `docs/site-2027-*`. No local server or headless browser is left running.
 
 - **Work**: on branch `website-2027`. `cd web && npm run dev` (http://localhost:4321/de, hot reload) or `npx astro build && npm run preview -- --port 4322` (production build). Before finishing: `python3 web/scripts/i18n-parity.py` (0 errors), build, look at the result in a browser on desktop and phone.
 - **Deploy** (only when Phil says so): commit, `git push origin website-2027`, `gh pr create --base master --head website-2027`, `gh pr merge --merge`. Railway deploys `master` automatically within about a minute. Do not use `railway up` (it would bypass `master`).
