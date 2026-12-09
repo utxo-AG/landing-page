@@ -1,5 +1,8 @@
 # Changes
 
+## 01VKkRyg — 2026-12-09 UTC
+- Sascha Tobler role changed
+
 ## 88bb640a — 2026-12-04 UTC
 - Docs: verification results recorded
 - Data Act source added

@@ -20,13 +20,13 @@
     "group": "lead"
   },
   {
-    "name": "Sascha Tobler",
+    "name": "Peter Jaschkowske",
     "role": {
-      "de": "CTO",
-      "en": "CTO"
+      "de": "Lead-Entwickler Agentic",
+      "en": "Lead Developer, Agentic"
     },
-    "photo": "sascha.webp",
-    "linkedin": "https://www.linkedin.com/in/sascha-tobler-56ab39193/",
+    "photo": "peter.webp",
+    "linkedin": "https://www.linkedin.com/in/peter-jaschkowske-aa1091227/",
     "group": "lead"
   },
   {
@@ -40,13 +40,13 @@
     "group": "lead"
   },
   {
-    "name": "Peter Jaschkowske",
+    "name": "Sascha Tobler",
     "role": {
-      "de": "Lead-Entwickler Agentic",
-      "en": "Lead Developer, Agentic"
+      "de": "Lead-Entwickler NMKR",
+      "en": "Lead Developer, NMKR"
     },
-    "photo": "peter.webp",
-    "linkedin": "https://www.linkedin.com/in/peter-jaschkowske-aa1091227/",
+    "photo": "sascha.webp",
+    "linkedin": "https://www.linkedin.com/in/sascha-tobler-56ab39193/",
     "group": "lead"
   },
   {
