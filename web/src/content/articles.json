@@ -128,7 +128,7 @@
     "heading": "KI-Agenten in ERP, CRM und SSO integrieren: Schnittstellen, Identität und Rechte",
     "description": "KI-Agenten an ERP, CRM und SSO anbinden: Schnittstelle statt Maske, eigene Identität, Rechte im Zielsystem, sichere Schreibzugriffe und die SAP API Policy.",
     "lede": "Über welchen Weg ein Agent auf Ihre Systeme zugreift, unter welcher Identität er handelt und wie Schreibzugriffe sicher bleiben.",
-    "published": null,
+    "published": "2026-12-10",
     "modified": null
   },
   {
@@ -140,7 +140,7 @@
     "heading": "Wie arbeiten KI-Agenten verschiedener Unternehmen zusammen? Finden, ausweisen, bezahlen, nachweisen",
     "description": "Wie KI-Agenten verschiedener Unternehmen einander finden, sich ausweisen, bezahlen und Ergebnisse belegen: A2A, x402, AP2 und Masumi im Vergleich.",
     "lede": "Was fehlt, sobald ein Agent den Agenten eines anderen Unternehmens beauftragt, und welche offenen Protokolle die Lücken schliessen.",
-    "published": null,
+    "published": "2026-12-10",
     "modified": null
   }
 ]
