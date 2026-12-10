@@ -45,7 +45,7 @@
     "description": "Microsoft 365 Copilot, Copilot Cowork oder ein individueller KI-CoWorker? Wann welche Lösung passt, mit Vergleich, Checkliste und Microsoft-Quellen.",
     "lede": "Wann Microsoft Copilot reicht und wann eine Rolle im Team einen eigenen KI-CoWorker braucht.",
     "published": "2026-07-31",
-    "modified": "2026-11-26"
+    "modified": "2026-12-10"
   },
   {
     "lang": "de",
@@ -117,6 +117,30 @@
     "description": "Agent Registry und Agent Identity erklärt: welche Felder ein Eintrag braucht, wie Microsoft, Google und AWS es lösen und wie Sie ohne grosse Plattform beginnen.",
     "lede": "Welche Agenten es gibt, wem sie gehören und unter welcher Identität sie handeln.",
     "published": "2026-11-26",
+    "modified": "2026-12-10"
+  },
+  {
+    "lang": "de",
+    "slug": "ki-agenten-erp-crm-sso-integrieren",
+    "author": "Phil Isenmann",
+    "service": "software-development",
+    "title": "KI-Agenten in ERP, CRM und SSO integrieren | utxo AG",
+    "heading": "KI-Agenten in ERP, CRM und SSO integrieren: Schnittstellen, Identität und Rechte",
+    "description": "KI-Agenten an ERP, CRM und SSO anbinden: Schnittstelle statt Maske, eigene Identität, Rechte im Zielsystem, sichere Schreibzugriffe und die SAP API Policy.",
+    "lede": "Über welchen Weg ein Agent auf Ihre Systeme zugreift, unter welcher Identität er handelt und wie Schreibzugriffe sicher bleiben.",
+    "published": null,
+    "modified": null
+  },
+  {
+    "lang": "de",
+    "slug": "ki-agenten-ueber-unternehmensgrenzen",
+    "author": "Phil Isenmann",
+    "service": "web3-infrastructure",
+    "title": "KI-Agenten zwischen Unternehmen: A2A, x402, Masumi | utxo AG",
+    "heading": "Wie arbeiten KI-Agenten verschiedener Unternehmen zusammen? Finden, ausweisen, bezahlen, nachweisen",
+    "description": "Wie KI-Agenten verschiedener Unternehmen einander finden, sich ausweisen, bezahlen und Ergebnisse belegen: A2A, x402, AP2 und Masumi im Vergleich.",
+    "lede": "Was fehlt, sobald ein Agent den Agenten eines anderen Unternehmens beauftragt, und welche offenen Protokolle die Lücken schliessen.",
+    "published": null,
     "modified": null
   }
 ]

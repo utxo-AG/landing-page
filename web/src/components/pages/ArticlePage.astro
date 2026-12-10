@@ -47,7 +47,7 @@ const schema = [
   <p class="ar-meta label tp-rise" data-reveal>
     <a href={sectionPath[t.lang]}>{page.breadcrumb}</a>
     <span>{page.by} <a href={profile}>{person.name}</a>, {person.role[t.lang]}</span>
-    <span>{page.published} <time datetime={article.published}>{date(article.published)}</time></span>
+    {article.published && <span>{page.published} <time datetime={article.published}>{date(article.published)}</time></span>}
     {modified && <span>{page.updated} <time datetime={modified}>{date(modified)}</time></span>}
   </p>
   <Prose html={body(article)} />

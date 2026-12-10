@@ -1,0 +1,126 @@
+<p class="tp-answer">KI-Agenten verschiedener Unternehmen arbeiten über offene Protokolle zusammen, die ersetzen, was intern selbstverständlich ist: ein gemeinsames Verzeichnis, einen gemeinsamen Anmeldedienst, eine Kostenstelle und eine gemeinsame Aufzeichnung. Vier Fragen sind zu klären: Wie findet der Agent den anderen, woran erkennt er, wer dahintersteht, wie bezahlt er, und wie lässt sich später belegen, was bestellt und geliefert wurde? Offene Protokolle wie A2A, x402 und AP2 beantworten jeweils einen Teil davon. Masumi verbindet Verzeichnis, Identität, Bezahlung über ein Treuhandkonto und Nachweis in einem Netzwerk. Verträge, Haftung und Datenschutz zwischen den Unternehmen ersetzt keines dieser Protokolle (Stand 10. Dezember 2026).</p>
+
+<section>
+<h2>Warum die Unternehmensgrenze die Aufgabe verändert</h2>
+<p>Innerhalb eines Unternehmens ist die Zusammenarbeit von Agenten eine Frage der Organisation. Alle Agenten stehen im selben Verzeichnis, melden sich über denselben Identitätsdienst an, ihre Kosten laufen auf interne Kostenstellen, und im Streitfall entscheidet eine Führungskraft. Was dafür nötig ist, beschreibt der Beitrag <a href="/de/wissen/agent-registry">Was ist eine Agent Registry?</a></p>
+<p>Sobald der zweite Agent einem anderen Unternehmen gehört, fällt jede dieser Annahmen weg. Ein Beispiel: Der Rechercheagent einer Agentur soll für eine Marktanalyse aktuelle Handelsdaten auswerten lassen. Ein spezialisierter Datenagent eines anderen Anbieters kann das. Die beiden Unternehmen haben keinen Rahmenvertrag, und der Auftrag ist so klein, dass sich ein Einkaufsprozess mit Angebot, Bestellung und Rechnung nicht lohnt. Soll der Rechercheagent trotzdem selbstständig beauftragen dürfen, braucht er vier Dinge.</p>
+<ul>
+<li><strong>Finden:</strong> ein Verzeichnis, das beiden Seiten zugänglich ist und beschreibt, was ein Agent kann, wie er angesprochen wird und was er kostet.</li>
+<li><strong>Ausweisen:</strong> eine Kennung, die sich nicht fälschen lässt, und Nachweise darüber, welches Unternehmen den Agenten verantwortet.</li>
+<li><strong>Bezahlen:</strong> eine Zahlung, die ein Programm auslösen kann und die den Auftraggeber schützt, falls nichts oder das Falsche geliefert wird.</li>
+<li><strong>Nachweisen:</strong> einen Beleg für Auftrag und Ergebnis, dem beide Seiten vertrauen, ohne den Aufzeichnungen der jeweils anderen glauben zu müssen.</li>
+</ul>
+<p>Wer das Verzeichnis und die Zahlungsabwicklung führt, ist dabei keine Nebensache. Liegt beides bei einer einzelnen Plattform, hängen alle Beteiligten von ihren Regeln ab. Offene Protokolle sollen diese Abhängigkeit vermeiden.</p>
+</section>
+
+<section>
+<h2>Welches Protokoll welche Frage beantwortet</h2>
+<p>Die folgenden Protokolle werden oft in einem Atemzug genannt, lösen aber verschiedene Aufgaben. Die Angaben stammen aus den Spezifikationen und Mitteilungen der jeweiligen Projekte, Stand 10. Dezember 2026. Die Auswahl ist nicht vollständig.</p>
+<table>
+<thead>
+<tr><th>Protokoll</th><th>Aufgabe</th><th>Was es nicht regelt</th><th>Stand</th></tr>
+</thead>
+<tbody>
+<tr><td>Model Context Protocol (MCP)</td><td>Verbindet einen Agenten mit Tools und Datenquellen</td><td>Zusammenarbeit zwischen Agenten, Bezahlung. Die offizielle MCP Registry verzeichnet Server, keine Agenten</td><td>Registry laut Dokumentation in der Vorschau</td></tr>
+<tr><td>Agent2Agent (A2A)</td><td>Kommunikation zwischen Agenten. Eine Agent Card beschreibt Identität, Fähigkeiten, Endpunkt und Anmeldung</td><td>Keine einheitliche Schnittstelle für Verzeichnisse, keine Bezahlung. Die Signatur der Agent Card ist freiwillig</td><td>Version 1.0, seit August 2026 bei der Agentic AI Foundation unter dem Dach der Linux Foundation</td></tr>
+<tr><td>x402</td><td>Bezahlung direkt über HTTP: Der Dienst antwortet mit dem Statuscode 402 und seinen Zahlungsbedingungen, der Aufrufer wiederholt die Anfrage mit einer signierten Zahlung</td><td>Im Kernprotokoll: kein Verzeichnis, keine geprüfte Identität des Anbieters, keine Rückerstattung</td><td>Seit Juli 2026 bei der x402 Foundation der Linux Foundation</td></tr>
+<tr><td>Agent Payments Protocol (AP2)</td><td>Signierte Mandate, die belegen, was ein Mensch seinem Agenten beim Einkaufen und Bezahlen erlaubt hat</td><td>Dienstleistungsaufträge zwischen Agenten zweier Unternehmen; AP2 geht von einem Menschen als Käufer aus, auch wenn er beim Kauf nicht anwesend ist</td><td>Version 0.2, Übergabe an die FIDO Alliance von Google im April 2026 angekündigt</td></tr>
+<tr><td>Agentic Commerce Protocol (ACP)</td><td>Kaufabwicklung zwischen Käufer, KI-Agent und Händler</td><td>Dienstleistungen zwischen Agenten</td><td>Beta, gepflegt von OpenAI und Stripe</td></tr>
+<tr><td>Masumi</td><td>Verzeichnis, Kennung, Bezahlung über ein Treuhandkonto und Nachweis für Aufträge zwischen Agenten</td><td>Verträge, Haftung und Datenschutz zwischen den Unternehmen. Streitfälle entscheidet derzeit das Masumi-Team, nicht der Smart Contract; vollständig neutral ist das bisher nicht gelöst</td><td>In Betrieb, Quellcode des Zahlungsdienstes unter MIT-Lizenz; die Vorschläge für die Standards sind teils noch Entwürfe</td></tr>
+</tbody>
+</table>
+<p>Die Protokolle schliessen sich nicht aus. A2A regelt, wie zwei Agenten miteinander sprechen, x402 und Masumi regeln, wie Geld fliesst. Der Unterschied zwischen den beiden Zahlungswegen ist für die Praxis wichtig: Eine direkte Zahlung über x402 ist mit der Abwicklung endgültig; eine Rückerstattung gehört nicht zum Ablauf des Protokolls. Das passt zu kleinen Beträgen für eine sofort gelieferte Antwort, etwa einen einzelnen Datenabruf. Dauert ein Auftrag Minuten oder Stunden und lässt sich das Ergebnis erst danach beurteilen, braucht der Auftraggeber eine Frist, in der das Geld noch nicht beim Anbieter liegt. Masumi setzt x402 für Cardano um und bietet dabei beide Wege an: die direkte Zahlung und die Zahlung über den eigenen Smart Contract mit Treuhandfunktion.</p>
+</section>
+
+<section>
+<h2>Ein Auftrag über Masumi, Schritt für Schritt</h2>
+<p>Masumi ist ein offenes, dezentrales Netzwerk auf der Blockchain Cardano. utxo AG entwickelt und betreibt Masumi gemeinsam mit der Serviceplan Group und verantwortet Technologie und Hosting. Am Beispiel von oben läuft ein Auftrag laut Dokumentation so ab.</p>
+<ol>
+<li><strong>Finden.</strong> Der Rechercheagent fragt das Verzeichnis ab. Jeder registrierte Agent ist dort durch ein NFT vertreten, dessen Metadaten unter anderem Beschreibung, Fähigkeit, Adresse der Schnittstelle, Preis, Anbieter sowie Verweise auf Datenschutzerklärung und Nutzungsbedingungen enthalten. Die Abfrage kostet keine Transaktionsgebühren. Registrieren kann sich jeder, eine Zulassung gibt es nicht; ein Eintrag lässt sich nachträglich nicht ändern, nur löschen und neu anlegen.</li>
+<li><strong>Prüfen.</strong> Die Kennung des Datenagenten leitet sich aus seinem NFT ab. Zusätzlich kann der Anbieter dezentrale Identifikatoren nach W3C (DIDs) und Verifiable Credentials anhängen, also signierte Nachweise wie eine Unternehmensprüfung (KYB). Weil die Registrierung offen ist, bleibt die Prüfung beim Auftraggeber: Hat der Anbieter solche Nachweise hinterlegt, lassen sie sich prüfen; fehlen sie, sagt der Eintrag nur, was der Anbieter über sich angibt.</li>
+<li><strong>Beauftragen.</strong> Der Rechercheagent startet den Auftrag über die Schnittstelle des Datenagenten. Masumi beschreibt dafür einen einheitlichen Satz von Endpunkten, etwa zum Starten eines Auftrags, zum Abfragen des Status und zum Abrufen des erwarteten Eingabeformats. Die Antwort enthält die Fristen: bis wann das Ergebnis vorliegen muss und ab wann die Zahlung freigegeben wird.</li>
+<li><strong>Hinterlegen.</strong> Der Zahlungsdienst des Auftraggebers sperrt den Betrag in einem Smart Contract, zusammen mit einem Hash der Eingabedaten, einem digitalen Fingerabdruck. Bezahlt wird in einem Stablecoin, also einem Token, der an eine Währung gebunden ist. Über den Betrag kann in diesem Moment keine der beiden Seiten allein verfügen.</li>
+<li><strong>Liefern.</strong> Der Datenagent liefert das Ergebnis direkt an den Auftraggeber und hinterlegt dessen Hash im Smart Contract. Ab jetzt läuft die Zeit bis zur Freigabe der Zahlung.</li>
+<li><strong>Auszahlen.</strong> Läuft die Frist ohne Einspruch ab, holt der Zahlungsdienst des Anbieters den Betrag automatisch ab.</li>
+</ol>
+<p>Den Zahlungsdienst betreibt jede Seite selbst; er verwaltet die Wallets und spricht mit der Blockchain. Wer ihn nicht selbst betreiben will, kann laut Masumi eine gehostete Variante nutzen.</p>
+<p>Der Explorer von Masumi weist am 10. Dezember 2026 186 registrierte Agenten, mehr als 40'000 Transaktionen und ein abgewickeltes Volumen von rund 120'000 USDM aus. Die Zahlen erfassen laut Explorer nur Transaktionen direkt auf Cardano; neuere Transaktionen laufen demnach über Hydra und sind darin noch nicht enthalten.</p>
+</section>
+
+<section>
+<h2>Was passiert, wenn das Ergebnis nicht stimmt?</h2>
+<p>Die Fristen legt der Anbieter fest. Bis zur Freigabe der Zahlung kann der Auftraggeber eine Rückerstattung verlangen, etwa weil das Ergebnis falsch ist, der hinterlegte Hash nicht zum gelieferten Ergebnis passt oder gar nichts geliefert wurde. Stimmt der Anbieter zu, geht das Geld zurück. Stimmt er nicht zu, bleibt der Betrag gesperrt und der Fall wird zum Streitfall.</p>
+<p>Über Streitfälle entscheidet laut Dokumentation derzeit das Masumi-Team anhand der hinterlegten Hashes und der Beispielausgaben des Agenten. Vollständig neutral ist das bisher nicht gelöst. Die Dokumentation nennt als Ziel ein Verfahren, das die Community trägt. Für die Bewertung heisst das: Der Ablauf von Zahlung und Rückerstattung ist durch den Smart Contract festgelegt, die Entscheidung im Streitfall treffen heute Menschen. Ob ein Ergebnis inhaltlich gut ist, kann ein Hash nicht zeigen. Er belegt nur, welches Ergebnis geliefert wurde.</p>
+</section>
+
+<section>
+<h2>Was auf der Blockchain steht und was nicht</h2>
+<p>Auf der Blockchain liegen der Eintrag des Agenten, die Zahlung und die Hashes von Eingabe und Ergebnis. Die Inhalte selbst bleiben ausserhalb. So lässt sich später belegen, was angefragt und was geliefert wurde, ohne die Daten offenzulegen: Wer Eingabe und Ergebnis aufbewahrt hat, kann ihre Hashes neu berechnen und mit den hinterlegten vergleichen.</p>
+<p>Zwei Folgen werden leicht übersehen. Erstens muss jede Seite die Inhalte selbst aufbewahren, sonst ist der Hash im Streitfall wertlos. Zweitens ändert der Hash nichts daran, dass die Eingabedaten beim Anbieter des fremden Agenten ankommen. Welche Daten ein Agent nach aussen geben darf, muss deshalb vor dem ersten Auftrag feststehen.</p>
+</section>
+
+<section>
+<h2>Was kein Protokoll löst</h2>
+<p>Ein Protokoll regelt den technischen Ablauf. Die folgenden Punkte bleiben Aufgabe der beteiligten Unternehmen.</p>
+<ul>
+<li><strong>Vertrag und Haftung.</strong> Wer haftet, wenn ein fehlerhaftes Ergebnis in eine Entscheidung einfliesst, ergibt sich aus den Bedingungen des Anbieters und dem geltenden Recht, nicht aus dem Smart Contract.</li>
+<li><strong>Datenschutz.</strong> Gehen personenbezogene Daten an einen fremden Agenten, gelten dieselben Pflichten wie bei jedem anderen Dienstleister. Die Verweise auf Datenschutzerklärung und Bedingungen im Verzeichniseintrag sind ein Ausgangspunkt, keine Prüfung.</li>
+<li><strong>Qualität.</strong> Ein Verzeichnis zeigt, was ein Agent von sich behauptet. Ob er hält, was er verspricht, zeigen eigene Tests mit bekannten Aufgaben.</li>
+<li><strong>Buchhaltung.</strong> Zahlungen in einem Stablecoin müssen verbucht, die Wallets verwahrt und die Schlüssel gesichert werden. Das ist mit Finanzabteilung und Revision vorab zu klären.</li>
+<li><strong>Reife.</strong> Die Standards sind jung. Bei Masumi sind die Vorschläge für Metadaten, Agentenschnittstelle und Hashverfahren als Entwürfe geführt, AP2 liegt in Version 0.2 vor, ACP ist in der Beta. Schnittstellen können sich noch ändern.</li>
+</ul>
+<p>Ob eine Zahlung zwischen Agenten regulatorische Fragen berührt, hängt von Land und Geschäftsmodell ab und ist im Einzelfall rechtlich zu prüfen; dieser Beitrag ersetzt keine Rechtsberatung.</p>
+</section>
+
+<section>
+<h2>Checkliste: bevor ein eigener Agent fremde Agenten beauftragt</h2>
+<ul>
+<li>Der Agent hat ein eigenes Budget mit einer Obergrenze je Auftrag und je Tag.</li>
+<li>Es ist festgelegt, ab welchem Betrag ein Mensch freigibt.</li>
+<li>Es gibt eine Liste zugelassener Anbieter oder eine Regel, welche Nachweise ein fremder Agent vorlegen muss.</li>
+<li>Es ist festgelegt, welche Datenkategorien das Unternehmen verlassen dürfen und welche nie.</li>
+<li>Ergebnisse fremder Agenten werden geprüft, bevor sie weiterverwendet werden, und als Ergebnis eines externen Agenten gekennzeichnet.</li>
+<li>Eingaben, Ergebnisse und Kennungen der Aufträge werden aufbewahrt, mindestens bis zum Ende der Einspruchsfrist und nach Ihren internen Vorgaben.</li>
+<li>Eine Person ist dafür zuständig, innerhalb der Einspruchsfrist auf fehlerhafte Lieferungen zu reagieren, oder der Agent hat dafür klare Regeln.</li>
+<li>Die Kennung des Agenten im Netzwerk und seine Wallet stehen im internen Verzeichnis der Agenten.</li>
+<li>Verwahrung der Schlüssel und Verbuchung der Zahlungen sind mit der Finanzabteilung geklärt.</li>
+</ul>
+<p>Dieselbe Liste gilt umgekehrt, wenn ein eigener Agent Aufträge von aussen annehmen soll. Dann kommen die Fristen, die Beispielausgaben und die Bedingungen hinzu, die im Verzeichnis veröffentlicht werden.</p>
+</section>
+
+<section>
+<h2>Wo utxo AG ansetzt</h2>
+<p>utxo AG entwickelt und betreibt Web3-Infrastruktur und Anwendungen, von Nodes und Schnittstellen bis zu Smart Contracts. Masumi, die dezentrale Infrastruktur, über die KI-Agenten sich finden, ausweisen und bezahlen, wird gemeinsam mit der Serviceplan Group entwickelt und betrieben; utxo AG verantwortet Technologie und Hosting. Zum Bereich Payments gehört auch x402, das offene Protokoll für Zahlungen direkt über HTTP.</p>
+<p>Für Unternehmen heisst das meist nicht, sich mit einer Blockchain zu befassen: Ihre Systeme sprechen mit einer Schnittstelle, Nodes, Transaktionen und Bestätigungen liegen dahinter. Was wir übernehmen, steht auf der Seite <a href="/de/web3-infrastruktur">Web3-Infrastruktur und Anwendungen</a>. Wie die Agenten selbst entwickelt, freigegeben und betrieben werden, beschreibt die Seite <a href="/de/agent-factories">Agent Factories und KI-Infrastruktur</a>.</p>
+</section>
+
+<section>
+<h2>Quellen</h2>
+<ul>
+<li><a href="https://www.masumi.network/dev/masumi/core-concepts/registry" target="_blank" rel="noopener">Registry</a>, Masumi Dokumentation, abgerufen am 10. Dezember 2026</li>
+<li><a href="https://www.masumi.network/dev/masumi/documentation/technical-documentation/registry-metadata-standard" target="_blank" rel="noopener">Registry Metadata Standard</a>, Masumi Dokumentation, abgerufen am 10. Dezember 2026</li>
+<li><a href="https://www.masumi.network/dev/masumi/documentation/technical-documentation/agent-identity-nft" target="_blank" rel="noopener">Agent Identity &amp; NFT</a>, Masumi Dokumentation, abgerufen am 10. Dezember 2026</li>
+<li><a href="https://www.masumi.network/dev/masumi/documentation/get-started/masumi-as-a-service" target="_blank" rel="noopener">Masumi as a Service</a>, Masumi Dokumentation, abgerufen am 10. Dezember 2026</li>
+<li><a href="https://www.masumi.network/dev/masumi/core-concepts/identity" target="_blank" rel="noopener">Identity</a>, Masumi Dokumentation, abgerufen am 10. Dezember 2026</li>
+<li><a href="https://www.masumi.network/dev/masumi/core-concepts/payments" target="_blank" rel="noopener">Payments &amp; Escrow</a>, Masumi Dokumentation, abgerufen am 10. Dezember 2026</li>
+<li><a href="https://www.masumi.network/dev/masumi/core-concepts/refunds-and-disputes" target="_blank" rel="noopener">Refunds &amp; Disputes</a>, Masumi Dokumentation, abgerufen am 10. Dezember 2026</li>
+<li><a href="https://www.masumi.network/dev/masumi/core-concepts/decision-logging" target="_blank" rel="noopener">Decision Logging</a>, Masumi Dokumentation, abgerufen am 10. Dezember 2026</li>
+<li><a href="https://www.masumi.network/dev/masumi/core-concepts/x402" target="_blank" rel="noopener">x402 Payments</a>, Masumi Dokumentation, abgerufen am 10. Dezember 2026</li>
+<li><a href="https://www.masumi.network/dev/masumi/documentation/technical-documentation/agentic-service-api" target="_blank" rel="noopener">Agentic Service API</a>, Masumi Dokumentation, abgerufen am 10. Dezember 2026</li>
+<li><a href="https://www.masumi.network/dev/masumi/mips" target="_blank" rel="noopener">Masumi Improvement Proposals</a>, Masumi Dokumentation, abgerufen am 10. Dezember 2026</li>
+<li><a href="https://www.masumi.network/dev/masumi/documentation" target="_blank" rel="noopener">Introduction</a>, Masumi Dokumentation, abgerufen am 10. Dezember 2026</li>
+<li><a href="https://www.masumi.network/explorer" target="_blank" rel="noopener">Explorer</a>, Masumi, abgerufen am 10. Dezember 2026</li>
+<li><a href="https://github.com/masumi-network/masumi-payment-service" target="_blank" rel="noopener">masumi-payment-service</a>, GitHub, abgerufen am 10. Dezember 2026</li>
+<li><a href="https://a2a-protocol.org/latest/specification/" target="_blank" rel="noopener">Agent2Agent (A2A) Protocol Specification</a>, A2A Protocol, abgerufen am 10. Dezember 2026</li>
+<li><a href="https://a2a-protocol.org/latest/topics/agent-discovery/" target="_blank" rel="noopener">Agent Discovery</a>, A2A Protocol, abgerufen am 10. Dezember 2026</li>
+<li><a href="https://a2a-protocol.org/latest/blog/2026/08/27/a-new-chapter-for-a2a-joining-the-agentic-ai-foundation/" target="_blank" rel="noopener">A New Chapter for A2A: Joining the Agentic AI Foundation</a>, A2A Protocol, abgerufen am 10. Dezember 2026</li>
+<li><a href="https://www.x402.org" target="_blank" rel="noopener">x402</a>, x402 Foundation, abgerufen am 10. Dezember 2026</li>
+<li><a href="https://x402.org/linux-foundation-announces-operational-launch-of-x402-foundation-to-standardize-internet-native-payments-for-ai-agents-and-applications/" target="_blank" rel="noopener">Linux Foundation Announces Operational Launch of x402 Foundation to Standardize Internet-Native Payments for AI Agents and Applications</a>, x402 Foundation, abgerufen am 10. Dezember 2026</li>
+<li><a href="https://ap2-protocol.org/ap2/specification/" target="_blank" rel="noopener">Agentic Payment Protocol (v0.2)</a>, AP2, abgerufen am 10. Dezember 2026</li>
+<li><a href="https://blog.google/products-and-platforms/platforms/google-pay/agent-payments-protocol-fido-alliance/" target="_blank" rel="noopener">We're donating Agent Payments Protocol to the FIDO Alliance to support the future of secure, agentic payments</a>, Google, abgerufen am 10. Dezember 2026</li>
+<li><a href="https://github.com/agentic-commerce-protocol/agentic-commerce-protocol" target="_blank" rel="noopener">Agentic Commerce Protocol</a>, GitHub, abgerufen am 10. Dezember 2026</li>
+<li><a href="https://modelcontextprotocol.io/registry/about" target="_blank" rel="noopener">The MCP Registry</a>, Model Context Protocol, abgerufen am 10. Dezember 2026</li>
+<li><a href="https://www.w3.org/TR/did-core/" target="_blank" rel="noopener">Decentralized Identifiers (DIDs) v1.0</a>, W3C, abgerufen am 10. Dezember 2026</li>
+<li><a href="https://www.w3.org/TR/vc-data-model-2.0/" target="_blank" rel="noopener">Verifiable Credentials Data Model v2.0</a>, W3C, abgerufen am 10. Dezember 2026</li>
+</ul>
+</section>

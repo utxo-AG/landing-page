@@ -1,0 +1,138 @@
+<p class="tp-answer">Ein KI-Agent wird über die Schnittstellen angebunden, die ERP und CRM selbst anbieten, nicht über die Bildschirmmasken. Er handelt mit eigener Identität oder nachvollziehbar im Namen einer Person, und seine Rechte prüft das Zielsystem, nicht das Sprachmodell. SSO hat dabei zwei Aufgaben: Ihre Mitarbeitenden melden sich darüber beim Agenten an, und die IT steuert zentral, auf welche Anwendungen er in ihrem Namen zugreift. Schreibzugriffe brauchen Freigaben und einen Schutz vor doppelter Ausführung. Bei SAP gilt seit April 2026 zusätzlich die API Policy: Agenten dürfen nur über Wege zugreifen, die SAP dafür vorsieht (Stand 10. Dezember 2026).</p>
+
+<section>
+<h2>Vier Entscheidungen, die jede Anbindung braucht</h2>
+<p>Ein Agent ohne Zugriff auf die Systeme eines Unternehmens kann Texte schreiben, aber keinen Vorgang bearbeiten. Der Nutzen entsteht dort, wo er einen Auftrag im ERP nachschlägt, einen Kontakt im CRM ergänzt oder einen Beleg ablegt. An derselben Stelle entsteht das Risiko. Vier Fragen sollten deshalb beantwortet sein, bevor die erste Zeile Code entsteht.</p>
+<ul>
+<li><strong>Der Weg:</strong> Über welche Schnittstelle erreicht der Agent das System, und erlaubt der Hersteller diesen Weg für Agenten?</li>
+<li><strong>Die Identität:</strong> Handelt der Agent unter einem eigenen Konto oder im Namen der Person, die ihn beauftragt?</li>
+<li><strong>Die Rechte:</strong> Welche Objekte darf er lesen, welche ändern, und wo wird das geprüft?</li>
+<li><strong>Der Schreibzugriff:</strong> Welche Änderungen führt er selbst aus, welche legt er einem Menschen vor, und was geschieht, wenn eine Anfrage doppelt ankommt?</li>
+</ul>
+<p>Die Reihenfolge ist Absicht. Wer mit den Rechten beginnt, bevor der Weg feststeht, plant oft an den Vorgaben des Herstellers vorbei.</p>
+</section>
+
+<section>
+<h2>Der Weg ins System: Schnittstelle vor Bildschirmmaske</h2>
+<p>Ein Agent kann ein System auf drei Arten bedienen: über eine Schnittstelle des Herstellers, über einen MCP-Server, der solche Schnittstellen als Tools bereitstellt, oder über die Oberfläche, indem er Masken ausfüllt wie ein Mensch. Die Oberfläche ist der letzte Ausweg. Sie kann sich mit jedem Update ändern, liefert Fehler nicht in einer Form, die ein Programm zuverlässig auswerten kann, und bietet nicht die Kontrollen, die eine Schnittstelle mitbringt. Wann sie trotzdem sinnvoll sein kann, vergleicht der Beitrag <a href="/de/wissen/ki-automatisierung-oder-rpa">KI-Automatisierung oder RPA</a>.</p>
+<p>Das Model Context Protocol (MCP) hat sich als Standard für diese Anbindungen durchgesetzt; die Grundlagen stehen im Beitrag <a href="/de/wissen/agent-factory">Was ist eine Agent Factory?</a> Die grossen Hersteller bieten inzwischen eigene MCP-Server an. Die Tabelle zeigt, was sie laut eigener Dokumentation für Agenten vorsehen.</p>
+<table>
+<thead>
+<tr><th>System</th><th>Vom Hersteller vorgesehener Weg</th><th>Wessen Rechte gelten</th><th>Hinweis</th></tr>
+</thead>
+<tbody>
+<tr><td>SAP</td><td>MCP Gateway in der SAP Integration Suite, von SAP bereitgestellte MCP-Server über Joule Studio, das A2A-Protokoll für die Zusammenarbeit mehrerer Agenten</td><td>Im Beispiel der SAP-Referenzarchitektur läuft jeder Aufruf mit den Berechtigungen der angemeldeten Person</td><td>Die API Policy beschränkt den Zugriff durch Agenten auf diese Wege, siehe nächster Abschnitt</td></tr>
+<tr><td>Salesforce</td><td>Von Salesforce gehostete MCP-Server</td><td>Der Agent erhält dieselben Rechte wie die Person, die sich anmeldet; Feldsicherheit, Objektrechte und Freigaberegeln gelten bei jedem Aufruf</td><td>Die Standardserver sind zunächst deaktiviert und werden vom Administrator freigeschaltet</td></tr>
+<tr><td>Microsoft Dataverse (Dynamics 365 Sales, Customer Service)</td><td>Dataverse MCP-Server</td><td>Sicherheitsrollen und Zugriff auf Zeilenebene der angemeldeten Person</td><td>Server und zugelassene Clients werden je Umgebung aktiviert; weitere Tools stehen als Vorschau an einem getrennten Endpunkt bereit</td></tr>
+<tr><td>Microsoft Dynamics 365 Finance and Operations</td><td>MCP-Server mit Tools für Daten, Formulare und Aktionen</td><td>Sicherheitsrolle des angemeldeten Benutzers; Agentenidentitäten erhalten ihre Rechte nur über eigens zugewiesene Rollen</td><td>Auch die Formular-Tools arbeiten laut Microsoft über Server-Schnittstellen, nicht über die Oberfläche</td></tr>
+</tbody>
+</table>
+<p>Für Systeme ohne MCP-Server des Herstellers, etwa ein älteres ERP oder eine Eigenentwicklung, wird die vorhandene Schnittstelle in einen eigenen MCP-Server gefasst. Der Vorteil liegt im Zuschnitt: Statt einer allgemeinen Funktion „Datensatz ändern“ erhält der Agent eine Funktion „Liefertermin eines Auftrags ändern“, die nur dieses eine Feld kennt. SAP nennt den Grund in seiner Referenzarchitektur selbst: Rohe Transaktionsschnittstellen ohne fachliche Beschreibung bergen bei Schreibzugriffen ein erhebliches Risiko fehlerhafter Geschäftsvorgänge.</p>
+</section>
+
+<section>
+<h2>SAP: Was die API Policy für Agenten bedeutet</h2>
+<p>SAP hat im April 2026 eine neue Fassung seiner API Policy veröffentlicht; sie gilt laut SAP für Cloud- und On-Premise-Produkte. Abschnitt 2.2.2 untersagt die Nutzung von Schnittstellen für teilautonome, autonome oder generative KI-Systeme, die Abfolgen von Aufrufen planen, auswählen oder ausführen, sofern der Zugriff nicht über Architekturen und Wege läuft, die SAP dafür ausdrücklich vorsieht. Dasselbe gilt für das systematische Auslesen grosser Datenmengen. Die Policy untersagt ausserdem, diese Vorgaben über Zwischendienste, eigenen Code, Proxys oder Gateways zu umgehen.</p>
+<p>Die zugehörigen Fragen und Antworten von SAP (Version 1.3, Juni 2026) machen das greifbar. Sie sind nach eigener Angabe unverbindlich; massgeblich sind Vertrag und Dokumentation.</p>
+<ul>
+<li>Als vorgesehene Wege nennt SAP das MCP Gateway in der SAP Integration Suite, die von SAP bereitgestellten MCP-Server über Joule Studio und das A2A-Protokoll. Über das Gateway können sich laut SAP auch KI-Plattformen anderer Hersteller verbinden.</li>
+<li>Die Policy gilt unabhängig davon, wo ein Agent läuft, also auch für selbst entwickelte Agenten.</li>
+<li>Eigene Schnittstellen im Kundennamensraum sind nicht eingeschränkt, dürfen aber keinen Weg für nicht vorgesehene Agentenzugriffe schaffen.</li>
+<li>Regelbasierte RPA, die fest vorgegebene Abfolgen von Aufrufen ohne eigenes Schlussfolgern ausführt, fällt nicht unter den Abschnitt.</li>
+<li>Für klassische Integrationen schreibt SAP die Integration Suite nicht vor. Für den Zugriff durch Agenten nennt SAP dagegen nur die drei genannten Wege. Zu den Kosten schreibt SAP, dass sich mit den neuen Wegen auch die kommerziellen Modelle weiterentwickeln.</li>
+</ul>
+<p>Für einen Agenten, der ausserhalb von SAP läuft, bleibt damit heute vor allem das MCP Gateway in der Integration Suite. Die MCP-Server über Joule Studio richten sich laut SAP an Agenten, die auf der SAP Business Technology Platform entstehen, und A2A setzt das Agent Gateway voraus. Dieses ist laut SAP Architecture Center noch nicht allgemein verfügbar (Seite zuletzt geändert am 26. Oktober 2026).</p>
+<p>Das SAP Architecture Center beschreibt ausserdem, unter welchen Bedingungen MCP-Server von Drittanbietern auf SAP-Schnittstellen zugreifen können: Die API Policy wird vollständig eingehalten, Anmeldung und Berechtigung werden bei jeder Verbindung durchgesetzt, die Limits der Schnittstellen werden beachtet, und die Verantwortung für den Betrieb liegt beim Kunden oder Partner.</p>
+<p>Für ein Projekt heisst das: Klären Sie zuerst mit Ihrer SAP-Betreuung, welcher Weg für Ihren Vertrag und Ihre Produkte vorgesehen ist, und planen Sie die Anbindung dann. Eine Anbindung, die technisch funktioniert, aber gegen die Policy verstösst, kann SAP drosseln oder sperren. Laut den Fragen und Antworten geht dem in der Regel ein Gespräch voraus, und vertragliche Nutzungsrechte ändert die Policy nicht. Wie die Policy im Einzelfall auszulegen ist, ist eine Vertragsfrage; dieser Beitrag ersetzt keine Rechtsberatung.</p>
+</section>
+
+<section>
+<h2>Unter welcher Identität handelt der Agent?</h2>
+<p>Microsoft unterscheidet in Entra Agent ID unter anderem zwei Formen, und die Unterscheidung trägt über Microsoft hinaus. Beim delegierten Zugriff handelt der Agent im Namen einer Person und nutzt deren Rechte. Beim autonomen Zugriff handelt er mit Rechten, die seiner eigenen Identität direkt zugewiesen sind.</p>
+<h3>Im Namen einer Person</h3>
+<p>Der delegierte Zugriff passt, wenn eine Person den Agenten für ihre eigene Arbeit nutzt, etwa ein Vertriebsmitarbeiter, der sich seine offenen Angebote zusammenstellen lässt. Der Agent sieht dann genau das, was diese Person sehen darf. Das heisst auch: Hat die Person zu weite Rechte, hat sie der Agent ebenfalls. Technisch meldet sich die Person entweder direkt am Zielsystem an, oder ein Dienst tauscht ihr Zugangstoken, einen zeitlich begrenzten digitalen Ausweis, in ein neues für das Zielsystem. Für den Tausch beschreibt der Standard RFC 8693 zwei Fälle. Bei der Imitation (Impersonation) ist der Dienst im Zielsystem nicht von der Person zu unterscheiden. Bei der Delegation behält er seine eigene Identität, und das Token hält fest, dass er im Auftrag handelt. Für Agenten ist die Delegation die bessere Wahl, weil das Änderungsprotokoll des Zielsystems dann zeigt, dass ein Agent gehandelt hat und für wen. Welche Variante gilt, legt bei den Servern der Hersteller meist der Hersteller fest; bei eigenen Anbindungen entscheiden Sie.</p>
+<h3>Mit eigener Identität</h3>
+<p>Übernimmt ein Agent eine Rolle im Team und arbeitet für mehrere Personen oder ohne Anstoss durch eine Person, etwa in der Nacht, braucht er ein eigenes Konto mit einer eigenen, eng gefassten Rolle. Im ERP ist das eine Rolle wie „Aufträge lesen, Liefertermine ändern“, nicht die Rolle eines Sachbearbeiters. In Dynamics 365 Finance and Operations erhält eine Agentenidentität die Rolle „System agent“, die selbst keine Berechtigungen enthält und laut Microsoft nur der Lizenzzuordnung dient. Was der Agent darf, ergibt sich allein aus den Rollen, die zusätzlich zugewiesen werden.</p>
+<p>Zwei Muster scheiden aus. Das persönliche Konto eines Mitarbeiters gibt dem Agenten alle Rechte dieser Person und bricht mit ihrem Austritt ab. Ein Dienstkonto, das sich mehrere Agenten teilen, macht jede Zuordnung unmöglich. Auch ein eigenes Dienstkonto je Agent hat eine Grenze, die Salesforce für Agentforce so beschreibt: Jeder Aufruf läuft auf dieselben Zugangsdaten hinaus, gleich wer fragt. Es passt deshalb nur, wenn alle, die den Agenten nutzen dürfen, auch alle seine Daten sehen dürfen. Warum jedes Konto ausserdem in ein Verzeichnis gehört, erklärt der Beitrag <a href="/de/wissen/agent-registry">Was ist eine Agent Registry?</a></p>
+</section>
+
+<section>
+<h2>SSO: zwei verschiedene Aufgaben</h2>
+<p>Im Zusammenhang mit Agenten meint Single Sign-on zwei Dinge, die oft verwechselt werden.</p>
+<p>Das erste ist die Anmeldung der Menschen an der Oberfläche des Agenten, also dort, wo sie Aufträge vergeben, Ergebnisse prüfen und freigeben. Sie läuft wie bei jeder Geschäftsanwendung über den Identitätsdienst des Unternehmens. Rollen und Gruppen kommen von dort, und wer das Unternehmen verlässt, verliert den Zugang ohne zusätzlichen Schritt. Für das automatische Anlegen und Entfernen von Konten gibt es mit SCIM einen eigenen Standard.</p>
+<p>Das zweite ist der Zugriff des Agenten auf andere Anwendungen im Namen dieser Menschen. Ohne zentrale Steuerung stimmt jede Person für jede Anwendung einzeln zu, und die IT sieht nicht, welcher Agent worauf zugreift. MCP kennt dafür die Erweiterung Enterprise-Managed Authorization: Statt jeder einzelnen Person legt die IT im Identitätsdienst fest, welche Mitarbeitenden über welche Anwendung auf welchen MCP-Server zugreifen dürfen, und entzieht den Zugriff auch dort. Der Agent holt sich beim Identitätsdienst eine signierte Bestätigung und tauscht sie beim Zielsystem gegen ein Zugangstoken. Das Verfahren stützt sich auf einen Entwurf der IETF, der noch kein verabschiedeter Standard ist, und setzt voraus, dass auch die Anwendung des Agenten die Erweiterung unterstützt. Die Dokumentation von MCP führt unter anderem Okta und Ping Identity als Anbieter, bei denen es verfügbar ist.</p>
+<p>Für den Zugriff auf andere Systeme gilt eine Regel: Ein Token wird nie durchgereicht. Die MCP-Spezifikation verlangt, dass ein Server nur Token annimmt, die für ihn selbst ausgestellt wurden, und dass er für das dahinterliegende System ein eigenes, getrenntes Token verwendet. SAP formuliert dieselbe Vorgabe für MCP-Server, die auf seine Schnittstellen zugreifen.</p>
+</section>
+
+<section>
+<h2>Rechte: geprüft im Zielsystem, nicht im Modell</h2>
+<p>Eine Anweisung im Prompt wie „Ändere keine Preise“ ist keine Berechtigung. Sie lässt sich durch geschickt formulierte Eingaben aushebeln, etwa durch Text in einer eingehenden E-Mail. Wie gross der Schaden dann wird, hängt davon ab, was der Agent darf. OWASP führt das in der Ausgabe 2026 seiner Liste für LLM-Anwendungen als „Excessive Agency“ und nennt drei Ursachen: zu viele Funktionen, zu weite Rechte, zu viel Autonomie. Daraus folgen drei Regeln.</p>
+<ul>
+<li><strong>Nur die nötigen Funktionen.</strong> Ein Agent, der Aufträge nachschlägt, erhält keine Funktion zum Löschen, auch wenn die Schnittstelle sie anbietet.</li>
+<li><strong>Berechtigung im Zielsystem.</strong> Ob eine Aktion erlaubt ist, entscheidet die Rolle des Kontos im ERP oder CRM. Verweigert das System die Aktion, kann kein Prompt sie erzwingen.</li>
+<li><strong>Kurzlebige, eng gefasste Token.</strong> Die OWASP-Liste für agentische Anwendungen empfiehlt unter „Identity and Privilege Abuse“, Token je Aufgabe mit kurzer Laufzeit und engem Umfang auszustellen.</li>
+</ul>
+<p>Sinnvoll ist, mit Lesezugriff zu beginnen. Ein Agent, der nur liest und Vorschläge macht, zeigt im Betrieb, wo seine Ergebnisse tragen, und liefert die Grundlage für die Entscheidung, welche Schreibrechte er später erhält.</p>
+</section>
+
+<section>
+<h2>Schreibzugriffe absichern</h2>
+<p>Ein falsch gelesener Wert ist ärgerlich, eine falsche Buchung muss storniert werden. Für Schreibzugriffe gelten deshalb zusätzliche Vorkehrungen.</p>
+<ul>
+<li><strong>Entwurf statt Buchung.</strong> Wo das System es anbietet, legt der Agent einen Entwurf oder einen vorerfassten Beleg an, den ein Mensch bucht.</li>
+<li><strong>Freigabe für folgenreiche Aktionen.</strong> Zahlungen, Stammdaten, Nachrichten an Kunden und alles, was sich nicht zurücknehmen lässt, gehen vor der Ausführung an eine Person. Wo solche Punkte hingehören, beschreibt der Beitrag <a href="/de/wissen/ki-agenten-betreiben">KI-Agenten betreiben</a>.</li>
+<li><strong>Schutz vor doppelter Ausführung.</strong> Bricht eine Verbindung ab, wiederholt ein Agent die Anfrage. Ohne Vorkehrung entsteht ein zweiter Auftrag. Ein eindeutiger Schlüssel je Vorgang, den das Zielsystem wiedererkennt, verhindert das; die IETF arbeitet dafür an einem einheitlichen HTTP-Header, der noch im Entwurf ist. Bietet die Schnittstelle nichts Vergleichbares, prüft die Anbindung vor dem Schreiben, ob der Vorgang schon existiert.</li>
+<li><strong>Prüfung vor dem Schreiben.</strong> Pflichtfelder, Wertebereiche und Plausibilität prüft die Anbindung mit festen Regeln, bevor der Aufruf das System erreicht.</li>
+<li><strong>Limits.</strong> Schnittstellen haben Kontingente. Ein Agent, der in einer Schleife hängt, darf sie nicht für das ganze Unternehmen aufbrauchen; eine Obergrenze je Agent und Stunde gehört in die Anbindung.</li>
+<li><strong>Protokoll.</strong> Jeder Aufruf wird mit Agent, Auftraggeber, Funktion, Eingabe und Ergebnis festgehalten, getrennt vom Protokoll des Zielsystems und nach Ihren Vorgaben zu Aufbewahrung und Datenschutz.</li>
+<li><strong>Testsystem.</strong> Schreibende Funktionen laufen zuerst gegen ein Testsystem mit realistischen, nicht personenbezogenen Daten.</li>
+</ul>
+</section>
+
+<section>
+<h2>Checkliste vor der ersten Anbindung</h2>
+<ul>
+<li>Für jedes System ist geklärt, welchen Weg der Hersteller für Agenten vorsieht, was Vertrag und Lizenz dazu sagen und welche Nutzungskosten der Hersteller für Aufrufe berechnet.</li>
+<li>Für jede Funktion ist entschieden, ob der Agent delegiert oder mit eigener Identität handelt.</li>
+<li>Jeder Agent hat eine eigene Identität. Handelt er selbstständig, hat er eine eigene, eng gefasste Rolle; persönliche Konten und von mehreren Agenten geteilte Konten sind ausgeschlossen.</li>
+<li>Die Rolle enthält nur, was die Aufgabe braucht, und beginnt mit Lesezugriff.</li>
+<li>Für jede schreibende Funktion ist festgelegt, ob sie eine Freigabe braucht.</li>
+<li>Wiederholte Anfragen führen nicht zu doppelten Vorgängen.</li>
+<li>Token sind kurzlebig, liegen in einem geschützten Speicher für Zugangsdaten und werden nicht durchgereicht.</li>
+<li>Es gibt eine Obergrenze für Aufrufe je Agent.</li>
+<li>Jeder Aufruf ist einem Agenten und einem Auftraggeber zuzuordnen.</li>
+<li>Eine Person in der IT kann den Zugang eines Agenten an einer Stelle sperren.</li>
+</ul>
+</section>
+
+<section>
+<h2>Wie utxo AG Anbindungen umsetzt</h2>
+<p>utxo AG entwickelt individuelle Software und KI-Agenten, die mit bestehenden Systemen wie ERP, CRM, DMS und SSO arbeiten. Wir binden sie über die Schnittstellen an, die Ihre Systeme anbieten. Welche Daten in welche Richtung fliessen und welche Rechte ein Agent erhält, legen wir im Konzept gemeinsam mit Ihrer IT fest; ein Agent erhält nur die Rechte, die er für seine Aufgabe braucht. Wie Ihr Team auf Ergebnisse und Freigaben zugreift, etwa über Ihr SSO, klären wir ebenfalls dort. Bietet ein System keine Schnittstelle, prüfen wir im Projekt, welcher Weg tragfähig ist.</p>
+<p>Wir arbeiten modellunabhängig, das Hosting richtet sich nach Ihren Anforderungen: Deutschland, EU oder on-premise. Mehr dazu auf den Seiten <a href="/de/software-development">Software Development</a> und <a href="/de/managed-agents">Managed Agents und CoWorker</a>.</p>
+</section>
+
+<section>
+<h2>Quellen</h2>
+<ul>
+<li><a href="https://help.sap.com/doc/sap-api-policy/latest/en-US/API_Policy_latest.pdf" target="_blank" rel="noopener">SAP API Policy (v.4.2026a)</a>, SAP, abgerufen am 10. Dezember 2026</li>
+<li><a href="https://d.dam.sap.com/x/UL9AiqH/SAP_API_Policy_FAQ_v1.3_June.pdf" target="_blank" rel="noopener">API Policy: Frequently Asked Questions (Version 1.3)</a>, SAP, abgerufen am 10. Dezember 2026</li>
+<li><a href="https://architecture.learning.sap.com/docs/ref-arch/137800" target="_blank" rel="noopener">Third-Party MCP Access to SAP Solutions</a>, SAP Architecture Center, abgerufen am 10. Dezember 2026</li>
+<li><a href="https://architecture.learning.sap.com/docs/ref-arch/d2e34e" target="_blank" rel="noopener">Copilot Studio with MCP Gateway in SAP Integration Suite</a>, SAP Architecture Center, abgerufen am 10. Dezember 2026</li>
+<li><a href="https://github.com/forcedotcom/mcp-hosted/wiki/FAQ" target="_blank" rel="noopener">Salesforce Hosted MCP Servers: FAQ</a>, Salesforce auf GitHub, abgerufen am 10. Dezember 2026</li>
+<li><a href="https://trailhead.salesforce.com/content/learn/modules/headless-tools-and-functionality/explore-headless-tools-and-functionality" target="_blank" rel="noopener">Explore Headless Tools and Functionality</a>, Salesforce Trailhead, abgerufen am 10. Dezember 2026</li>
+<li><a href="https://www.salesforce.com/blog/connect-agentforce-external-mcp-servers/" target="_blank" rel="noopener">3 Ways to Connect Agentforce Agents and Slackbot to External MCP Servers</a>, Salesforce, abgerufen am 10. Dezember 2026</li>
+<li><a href="https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-platform-mcp-faq" target="_blank" rel="noopener">Connect to Dataverse with model context protocol FAQ</a>, Microsoft Learn, abgerufen am 10. Dezember 2026</li>
+<li><a href="https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-platform-mcp" target="_blank" rel="noopener">Connect to Dataverse with model context protocol</a>, Microsoft Learn, abgerufen am 10. Dezember 2026</li>
+<li><a href="https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-mcp" target="_blank" rel="noopener">Use Model Context Protocol for finance and operations apps</a>, Microsoft Learn, abgerufen am 10. Dezember 2026</li>
+<li><a href="https://learn.microsoft.com/en-us/entra/agent-id/what-are-agent-identities" target="_blank" rel="noopener">What are agent identities?</a>, Microsoft Learn, abgerufen am 10. Dezember 2026</li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc8693.html" target="_blank" rel="noopener">RFC 8693: OAuth 2.0 Token Exchange</a>, IETF, abgerufen am 10. Dezember 2026</li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc7644.html" target="_blank" rel="noopener">RFC 7644: System for Cross-domain Identity Management: Protocol</a>, IETF, abgerufen am 10. Dezember 2026</li>
+<li><a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization" target="_blank" rel="noopener">Authorization</a>, Model Context Protocol, Spezifikation 2026-07-28, abgerufen am 10. Dezember 2026</li>
+<li><a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations" target="_blank" rel="noopener">Authorization Security Considerations</a>, Model Context Protocol, Spezifikation 2026-07-28, abgerufen am 10. Dezember 2026</li>
+<li><a href="https://modelcontextprotocol.io/extensions/auth/enterprise-managed-authorization" target="_blank" rel="noopener">Enterprise-Managed Authorization</a>, Model Context Protocol, abgerufen am 10. Dezember 2026</li>
+<li><a href="https://datatracker.ietf.org/doc/draft-ietf-oauth-identity-assertion-authz-grant/" target="_blank" rel="noopener">Identity Assertion JWT Authorization Grant (draft-06)</a>, IETF, abgerufen am 10. Dezember 2026</li>
+<li><a href="https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/" target="_blank" rel="noopener">The Idempotency-Key HTTP Header Field (draft-09)</a>, IETF, abgerufen am 10. Dezember 2026</li>
+<li><a href="https://genai.owasp.org/llm2026/llm032026-excessive-agency/" target="_blank" rel="noopener">LLM03:2026 Excessive Agency</a>, OWASP Gen AI Security Project, abgerufen am 10. Dezember 2026</li>
+<li><a href="https://genai.owasp.org/agentic-applications-2026/asi03-identity-and-privilege-abuse/" target="_blank" rel="noopener">ASI03: Identity and Privilege Abuse</a>, OWASP Gen AI Security Project, abgerufen am 10. Dezember 2026</li>
+</ul>
+</section>
