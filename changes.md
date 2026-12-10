@@ -1,6 +1,7 @@
 # Changes
 
 ## 01VKkRyf — 2026-12-10 UTC
+- Deployed with PR 43
 - Unsourced Masumi statements removed
 - `agent-registry` refund sentence corrected
 - Drafts served in dev
