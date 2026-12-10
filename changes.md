@@ -1,6 +1,7 @@
 # Changes
 
 ## 01VKkRyf — 2026-12-10 UTC
+- SAP enforcement sentence aligned
 - Two new articles published
 - Deployed with PR 43
 - Unsourced Masumi statements removed
