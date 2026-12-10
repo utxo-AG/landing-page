@@ -1,5 +1,16 @@
 # Changes
 
+## 01VKkRyf — 2026-12-10 UTC
+- Unsourced Masumi statements removed
+- `agent-registry` refund sentence corrected
+- Drafts served in dev
+- Copilot article: EU boundary update
+- Draft article: ERP CRM SSO
+- Draft article: cross-company agents
+- Docs: wave and OWASP correction
+- Masumi figures from explorer
+- Advisor review findings applied
+
 ## 01VKkRyg — 2026-12-09 UTC
 - Sascha Tobler role changed
 
