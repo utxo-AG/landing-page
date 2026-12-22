@@ -17,7 +17,9 @@ const parts = (line) => line.split('|');
 </Tag>
 
 <style is:global>
-.wt{font-weight:400;white-space:nowrap}
+.wt{position:relative;font-weight:400;white-space:nowrap}
+.wt-canvas{position:absolute;pointer-events:none}
+.wt i.wt-drawn{color:transparent}
 .wt-line{display:block}
 .wt i{display:inline-block;font-style:normal;font-variation-settings:"wght" 220}
 .wt-br{display:none}
