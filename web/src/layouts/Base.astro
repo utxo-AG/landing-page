@@ -12,7 +12,7 @@ import { alternates, defaultLanguage } from '../i18n/routes.js';
   title, description: text pages override the home defaults from the dictionary. schema: extra JSON-LD nodes of the page.
   The site is noindex unless it is built with PUBLIC_INDEXABLE=1 (set in the Dockerfile for production).
   The email_off comments stop Cloudflare from rewriting e-mail addresses in the HTML (it replaces them with a
-  placeholder that a script fills in later, which changes text the header panels measure).
+  placeholder that a script fills in later).
 */
 const { t, title = t.meta.title, description = t.meta.description, schema = [] } = Astro.props;
 const canonical = new URL(Astro.url.pathname.replace(/\.html$/, ''), Astro.site).href;
@@ -67,22 +67,25 @@ const graph = [
 <link rel="icon" href={iconSvg} type="image/svg+xml">
 <link rel="icon" href={iconPng} sizes="96x96" type="image/png">
 <link rel="apple-touch-icon" href={iconTouch}>
-<script is:inline>document.documentElement.classList.add('js');if(matchMedia('(max-width: 760px)').matches)document.documentElement.classList.add('is-lite','is-still')</script>
+<script is:inline>document.documentElement.classList.add('js');if(matchMedia('(max-width: 760px)').matches)document.documentElement.classList.add('is-lite')</script>
 </head>
 <body>
 <!--email_off-->
 <a class="skip" href="#main">{t.skip}</a>
 <slot />
 <script>
+  import { lite } from '../page/lite.js';
   import { backdrop } from '../page/backdrop.js';
-  import { disclosures } from '../page/disclosure.js';
+  import { sheet } from '../page/sheet.js';
+  import { jump } from '../page/jump.js';
 
+  lite();
   backdrop();
   document.querySelectorAll('[data-set-lang]').forEach((link) => link.addEventListener('click', () => {
     document.cookie = `utxo_lang=${link.dataset.setLang};path=/;max-age=31536000;samesite=lax`;
   }));
-  disclosures();
-  document.documentElement.classList.add('is-ready');
+  sheet();
+  jump();
 </script>
 <!--/email_off-->
 </body>

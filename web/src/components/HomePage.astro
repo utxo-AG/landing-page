@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import Header from './Header.astro';
+import Nav from './Nav.astro';
 import Hero from './Hero.astro';
 import Overview from './Overview.astro';
 import ServiceSection from './ServiceSection.astro';
@@ -31,10 +31,11 @@ const sections = [
 ];
 ---
 <Base t={t}>
-  <Header t={t} panels={false} />
+  <Nav t={t} />
   <main id="main">
     <Hero t={t} />
     <Overview t={t} />
+    <References t={t} />
     {sections.map(({ id, layout, Mockup, second }) => (
       <Fragment>
         <ServiceSection service={service(id)} layout={layout} more={t.servicePages[id] && t.servicePage.more}>
@@ -47,7 +48,6 @@ const sections = [
         )}
       </Fragment>
     ))}
-    <References t={t} />
     <Security t={t} />
     <Closing t={t} />
     <PressBand t={t} />

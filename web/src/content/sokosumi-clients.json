@@ -1,5 +1,10 @@
 [
   {
+    "name": "Serviceplan Group",
+    "file": "serviceplan.webp",
+    "scale": 0.75
+  },
+  {
     "name": "Deutsche Telekom",
     "file": "telekom.svg",
     "scale": 1.3

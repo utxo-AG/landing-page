@@ -1,0 +1,28 @@
+---
+/*
+  Display text whose letters page/weight.js can weigh one by one.
+  lines: one entry per line; "|" breaks the line on phones only (below 820px).
+  as: the element (h1, h2). The text stays readable for assistive technology through aria-label.
+*/
+const { lines, as: Tag = 'h2', class: className } = Astro.props;
+const label = lines.map((line) => line.replace('|', ' ')).join(' ');
+const parts = (line) => line.split('|');
+---
+<Tag class:list={['wt', className]} data-weight aria-label={label}>
+  {lines.map((line) => (
+    <span class="wt-line" aria-hidden="true">{parts(line).map((part, i) => (
+      <Fragment>{i > 0 && <span class="wt-gap"> </span>}{i > 0 && <span class="wt-br"></span>}{[...part].map((char) => char === ' ' ? ' ' : <i>{char}</i>)}</Fragment>
+    ))}</span>
+  ))}
+</Tag>
+
+<style is:global>
+.wt{font-weight:400;white-space:nowrap}
+.wt-line{display:block}
+.wt i{display:inline-block;font-style:normal;font-variation-settings:"wght" 220}
+.wt-br{display:none}
+@media (max-width:820px){
+  .wt-gap{display:none}
+  .wt-br{display:block}
+}
+</style>

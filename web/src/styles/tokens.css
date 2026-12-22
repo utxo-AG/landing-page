@@ -1,7 +1,7 @@
 :root{
   --edge:max(5vw, 20px);
   --gap:2vw;
-  --radius:20px;
+  --radius:6px;
 
   --ease:cubic-bezier(.35,0,0,1);
   --t-fast:.35s;
@@ -32,8 +32,6 @@
   --device:#0A0B0E;
   --phthalo:#167A5C;
   --phthalo-lift:#35B58C;
-  --stage-gradient:linear-gradient(112deg, rgba(255,255,255,.05) 0%, rgba(255,255,255,0) 26%, rgba(255,255,255,.022) 50%, rgba(255,255,255,0) 72%),radial-gradient(130% 75% at 50% 112%, rgba(18,70,54,.5) 0%, rgba(18,70,54,.17) 42%, rgba(22,84,64,0) 72%),radial-gradient(120% 100% at 28% 12%, #1B1D22 0%, #0E0F12 46%, #040506 100%);
-}
-@media (max-width:760px){
-  :root{--radius:14px}
+  --hero-dark:radial-gradient(95% 105% at 88% 108%, #1C7A5B 0%, rgba(20,98,73,.82) 24%, rgba(14,62,47,.55) 50%, rgba(8,26,21,0) 82%),linear-gradient(160deg, #060807 0%, #08100D 55%, #0A1C16 100%);
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.62' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }

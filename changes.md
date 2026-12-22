@@ -1,5 +1,27 @@
 # Changes
 
+## 01VKkRye — 2026-12-21 UTC
+- Type hero with logo line
+- Menu sheet on every page
+- Reference panels Sokosumi Masumi NMKR
+- Closing stage like the hero
+- WebGL wordmark and three removed
+- Share images re-rendered
+- Plan "home-2027-12-plan" added
+- NMKR panel grey white
+- Weight wave without reflow
+- Far anchor links fade
+- Sheet closes on links
+- Cardano Foundation replaces Emurgo
+- Sharper Sokosumi product shot
+- Stage radius six pixels
+- Light cards radius six pixels
+- All dark stages hero surface
+- Showreel studio hero surface
+- References after the overview
+- Overview in three groups
+- Agent Factories governance copy
+
 ## 01VKkRyf — 2026-12-10 UTC
 - Phil confirmed utxo AG statements
 - SAP enforcement sentence aligned

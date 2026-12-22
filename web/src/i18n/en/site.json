@@ -28,10 +28,40 @@
     }
   },
   "hero": {
-    "canvasLabel": "The utxo AG wordmark as a solid body that breaks into cubes when touched"
+    "lines": [
+      "Modern|software",
+      "for digital",
+      "transformation."
+    ],
+    "clientsLabel": "Developed by us, in use at",
+    "clientsLink": "To the references"
   },
   "overview": {
-    "label": "Services"
+    "label": "Services",
+    "groups": [
+      {
+        "label": "Develop",
+        "services": [
+          "software-development",
+          "agent-factories",
+          "web3-infrastructure"
+        ]
+      },
+      {
+        "label": "Operate",
+        "services": [
+          "managed-agents",
+          "ki-automationen"
+        ]
+      },
+      {
+        "label": "Secure and support",
+        "services": [
+          "penetration-testing",
+          "ai-adoption"
+        ]
+      }
+    ]
   },
   "services": [
     {
@@ -46,7 +76,7 @@
       "id": "agent-factories",
       "name": "Agent Factories and AI Infrastructure",
       "short": "The foundation on which your organization develops and operates agents at scale.",
-      "body": "We develop the platform your organization uses to produce, test and operate AI agents at scale. Hosting tailored to your requirements: Germany, EU or on-premises.",
+      "body": "Your teams want to use new AI agents quickly, your IT wants to know what they do. Our Agent Factory makes both possible: every agent starts from a tested template, with clear rules and a complete log.",
       "mockupLabel": "Animated example: AI agents are produced at scale on shared infrastructure and go into operation.",
       "href": "/en/agent-factories"
     },
@@ -157,6 +187,7 @@
   "references": {
     "id": "referenzen",
     "title": "Clients and References",
+    "label": "References",
     "lead": {
       "name": "Serviceplan Group",
       "claim": "Europe's largest owner-managed agency group",
@@ -177,7 +208,12 @@
           }
         ],
         "logo": "sokosumi.svg",
-        "own": false
+        "own": false,
+        "feature": 0,
+        "shot": {
+          "file": "sokosumi-app.webp",
+          "alt": "Sokosumi: overview of a team's AI CoWorkers with the profile of Elena (Strategy)"
+        }
       },
       {
         "name": "Masumi",
@@ -189,13 +225,14 @@
           }
         ],
         "logo": "masumi.webp",
-        "own": false
+        "own": false,
+        "feature": 0
       },
       {
         "name": "NMKR",
         "href": "https://www.nmkr.io",
         "clients": "nmkr",
-        "clientsLabel": "Organizations NMKR has developed for",
+        "clientsLabel": "Developed for",
         "tag": "Our Web3 brand",
         "text": "No-code toolsets, API and infrastructure for tokenization and payments.",
         "figures": [
@@ -217,7 +254,9 @@
           }
         ],
         "logo": "nmkr-logo.svg",
-        "own": true
+        "own": true,
+        "feature": 2,
+        "since": "Our own brand since 2021"
       }
     ],
     "press": {
@@ -234,7 +273,10 @@
     "text": "In 30 minutes, we work out what makes sense for your company.",
     "booking": "Book an intro call",
     "mail": "Email us",
-    "canvasLabel": "The utxo AG wordmark"
+    "lines": [
+      "Talk to us",
+      "about your|project."
+    ]
   },
   "footer": {
     "servicesLabel": "Services",
