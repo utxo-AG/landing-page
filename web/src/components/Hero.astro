@@ -26,7 +26,7 @@ const names = heroClients.map((client) => client.name).join(', ');
     </div>
     <Weighted as="h1" class="hero-type" lines={h.lines} />
     <a class="hero-use" href="#referenzen" aria-label={`${h.clientsLabel}: ${names}. ${h.clientsLink}`}>
-      <p aria-hidden="true">{first},{rest.length > 0 && <Fragment><br>{rest.join(', ')}</Fragment>}</p>
+      <p aria-hidden="true">{first},{rest.length > 0 && <Fragment>{' '}<br>{rest.join(', ')}</Fragment>}</p>
       <span class="hero-lane" aria-hidden="true">
         {heroClients.map((client) => <img src={client.image.src} alt="" width={client.image.width} height={client.image.height} style={`--k:${client.scale ?? 1}`}>)}
       </span>
@@ -75,7 +75,7 @@ const names = heroClients.map((client) => client.name).join(', ');
   };
   const size = () => {
     width = lane.clientWidth;
-    gap = Math.max(innerWidth > 820 ? 318 : 256, (width + 170) / (n - 1.9));
+    gap = Math.max(innerWidth > 820 ? 318 : 150, (width + 170) / (n - 1.9));
     draw();
   };
   const frame = (now) => {
@@ -116,6 +116,9 @@ const names = heroClients.map((client) => client.name).join(', ');
 .hero-lane img{position:absolute;right:0;top:calc(50% - var(--lh) * var(--k) / 2);height:calc(var(--lh) * var(--k));width:auto;max-width:none;opacity:0;filter:brightness(0) invert(1);will-change:transform}
 @media (max-width:820px){
   .hero-lang{display:none}
+  .hero-use{flex-direction:column;align-items:stretch}
+  .hero-lane{flex:none}
+  .hero-use p br{display:none}
   .hero-type{font-size:min(13.4vw, 13vh)}
   .hero-use{gap:14px}
   .hero-use p{font-size:14px}
