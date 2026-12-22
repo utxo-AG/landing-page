@@ -6,7 +6,8 @@
   No reflow while it runs: every letter keeps its box at rest width (inline-block, inline width) and the letters
   after a heavier one move aside by transform, from the advances measured at weight 200 and 800 (otherwise the
   line is set anew every frame and its parts jump by whole pixels).
-  Runs only while `area` is in view; with reduced motion and in lite mode the letters keep their rest weight (CSS).
+  Runs only while `area` is in view. It stays on for phones (lite mode there guards against heavy layers, this is
+  light); with reduced motion and on desktops without hardware acceleration the letters keep their rest weight (CSS).
 */
 const MIN = 200;
 const RANGE = 600;
@@ -17,7 +18,8 @@ const START = 9;
 
 export function weight(text, area) {
   const root = document.documentElement;
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || root.classList.contains('is-lite')) return;
+  const phone = matchMedia('(max-width: 760px)').matches;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || (root.classList.contains('is-lite') && !phone)) return;
   const letters = [...text.querySelectorAll('i')].map((el) => ({ el, x: 0, y: 0, line: 0, rest: 0, thin: 0, bold: 0, v: 0, shown: -1, shift: 0 }));
   const pointer = { x: 0, y: 0, on: false };
   let width = 0;
