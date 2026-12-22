@@ -23,6 +23,7 @@
 - Agent Factories governance copy
 - Weight wave on phones
 - Phone logo line full width
+- Weight wave drawn on canvas
 
 ## 01VKkRyf — 2026-12-10 UTC
 - Phil confirmed utxo AG statements
