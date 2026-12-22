@@ -37,7 +37,7 @@ const schema = [
 ];
 ---
 <Base t={t} title={page.title} description={page.description} schema={schema}>
-  <Header t={t} statement={false} />
+  <Header t={t} />
   <main class="sp" id="main">
     <header class="sp-hero" data-sp-block>
       <p class="sp-crumb label sp-rise"><a href={`${t.home}#leistungen`}>{t.servicePage.breadcrumb}</a><span>{number}</span></p>
@@ -68,7 +68,7 @@ const schema = [
         {others.map((entry, i) => <li class="sp-rise" style={`--i:${i}`}><a href={t.servicePages[entry.id] ? entry.href : `${t.home}#${entry.id}`}><span>{entry.name}</span><small>{entry.short}</small></a></li>)}
       </ul>
     </section>
-    <Closing t={t} mark={false} />
+    <Closing t={t} />
   </main>
   <Footer t={t} />
 </Base>
@@ -96,7 +96,7 @@ const schema = [
 .sp-block--wide .sp-head{grid-column:1 / span 7}
 .sp-block--wide .sp-body{grid-column:1 / -1}
 .sp-block--dark{margin:clamp(96px, 13vw, 200px) var(--edge) 0;padding:clamp(28px, 4vw, 64px);color:var(--stage-fg)}
-.sp-block--dark.mock-dark{background:var(--stage-gradient)}
+.sp-block--dark.mock-dark{background:var(--hero-dark)}
 .sp-block--dark > *{position:relative;z-index:1}
 .sp-block--dark .sp-text{color:var(--stage-muted)}
 .sp-h{font-size:clamp(30px, 4.2vw, 66px);line-height:1.14;letter-spacing:-.04em;font-weight:400;text-wrap:balance}

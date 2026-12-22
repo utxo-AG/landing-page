@@ -1,34 +1,38 @@
 ---
 /*
-  Source of the share images (Open Graph). Not linked; 404 in production.
+  Source of the share images (Open Graph): the home hero at rest. Not linked; 404 in production.
   Render: build, preview, then `python3 scripts/og.py` writes public/og/og-<lang>.png (1200x630).
-  ?lang=en switches the text on the client, so one page serves both languages.
+  ?lang=en shows the English version; both languages are in the page.
 */
 import Base from '../../layouts/Base.astro';
+import Weighted from '../../components/Weighted.astro';
+import logo from '../../assets/wordmark-white.svg';
 import de from '../../i18n/de/index.js';
 import en from '../../i18n/en/index.js';
-
-const text = Object.fromEntries([de, en].map((t) => [t.lang, [t.header.headline, t.header.subline]]));
 ---
 <Base t={de}>
-  <main class="og" data-text={JSON.stringify(text)}>
-    <div class="og-stage stage-dark" data-stage><canvas></canvas></div>
-    <p class="og-text"><strong data-line="0">{text.de[0]}</strong><span data-line="1">{text.de[1]}</span></p>
+  <main class="og">
+    {[de, en].map((t) => (
+      <div class="og-card" data-lang={t.lang} hidden={t.lang !== 'de'}>
+        <img class="og-logo" src={logo.src} alt="" width="76" height="45">
+        <Weighted as="p" class="og-type" lines={t.hero.lines.map((line) => line.replace('|', ' '))} />
+        <p class="og-sub">{t.header.subline}</p>
+      </div>
+    ))}
   </main>
 </Base>
 
 <script>
-  const root = document.querySelector('.og');
-  const lines = JSON.parse(root.dataset.text)[new URLSearchParams(location.search).get('lang') ?? 'de'];
-  root.querySelectorAll('[data-line]').forEach((el) => { el.textContent = lines[el.dataset.line]; });
-  import('../../scene/hero.js').then(({ hero }) => hero(root.querySelector('[data-stage]')));
+  const lang = new URLSearchParams(location.search).get('lang') ?? 'de';
+  document.querySelectorAll('.og-card').forEach((card) => { card.hidden = card.dataset.lang !== lang; });
 </script>
 
 <style is:global>
-.og{position:fixed;inset:0;z-index:50;display:grid;grid-template-rows:minmax(0,1fr) auto;background:#0B0C0F}
-.og .skip,.og ~ *{display:none}
-.og-stage{border-radius:0}
-.og-stage canvas{position:relative;z-index:1;display:block;width:100%;height:100%}
-.og-text{display:grid;gap:4px;padding:6px 56px 44px;color:var(--stage-fg);font-size:30px;line-height:1.1;letter-spacing:-.035em}
-.og-text strong{font-weight:600}
+.og{position:fixed;inset:0;z-index:50;background:var(--hero-dark);color:var(--stage-fg)}
+.og ~ *,.skip,.sheet,.bar{display:none}
+.og-card{height:100%;display:flex;flex-direction:column;padding:44px 56px}
+.og-card[hidden]{display:none}
+.og-logo{width:76px}
+.og-type{margin:auto 0 0;font-size:112px;line-height:.96;letter-spacing:-.055em}
+.og-sub{margin-top:28px;font-size:26px;letter-spacing:-.025em;opacity:.75}
 </style>

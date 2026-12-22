@@ -13,7 +13,7 @@ import Footer from '../components/Footer.astro';
 const { t, title, description, heading, lede, schema } = Astro.props;
 ---
 <Base t={t} title={title} description={description} schema={schema}>
-  <Header t={t} statement={false} />
+  <Header t={t} />
   <main class="tp" id="main">
     <header class="tp-head" data-reveal>
       <h1 class="display"><span class="ln"><span>{heading}</span></span></h1>

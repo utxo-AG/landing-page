@@ -1,7 +1,7 @@
 @font-face{font-family:"Manrope";src:url("../assets/fonts/manrope-latin-var.woff2") format("woff2");font-weight:200 800;font-display:swap}
 
 *{box-sizing:border-box;margin:0}
-html{-webkit-text-size-adjust:100%;background-color:color-mix(in srgb, var(--bg), var(--bg-end) calc(var(--sp, 0) * 100%))}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:84px;background-color:color-mix(in srgb, var(--bg), var(--bg-end) calc(var(--sp, 0) * 100%))}
 html::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 55% at calc(12% + var(--sp, 0) * 70%) calc(8% + var(--sp, 0) * 80%), rgba(18,92,70,.17) 0%, rgba(18,92,70,0) 70%),radial-gradient(55% 50% at calc(88% - var(--sp, 0) * 60%) calc(85% - var(--sp, 0) * 70%), rgba(104,116,190,.2) 0%, rgba(104,116,190,0) 70%)}
 body{color:var(--fg);font-family:"Manrope",system-ui,sans-serif;font-size:var(--fs-body);line-height:1.45;font-weight:400;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
@@ -17,11 +17,11 @@ button{font:inherit;color:inherit;border:0;padding:0;background:none;cursor:poin
 .body{max-width:34em}
 
 /* .ln: one masked line that rises into place. Hidden only with JS (.js on <html>);
-   shown by .is-ready (header) or .is-in on a section (set by motion/loop.js). */
+   shown by .is-in on a section (set by motion/loop.js). */
 .ln{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}
 .ln > span{display:block}
 .js .ln > span{transform:translateY(118%);transition:transform var(--t-enter) var(--ease);transition-delay:calc(var(--i, 0) * var(--stagger) + var(--d, 0ms))}
-.is-ready .top .ln > span,.is-in .ln > span{transform:none}
+.is-in .ln > span{transform:none}
 
 .pill{display:inline-flex;align-items:center;gap:12px;height:46px;padding:0 20px;border-radius:99px;font-size:var(--fs-label);font-weight:600;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
 .pill--2{background:var(--pill-2);color:var(--fg)}
@@ -31,25 +31,24 @@ button{font:inherit;color:inherit;border:0;padding:0;background:none;cursor:poin
 .pill--talk::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(135% 165% at 50% 140%, #1E7A5C 0%, rgba(20,92,69,.62) 42%, rgba(18,70,54,0) 78%);opacity:0;transition:opacity var(--t-fast) var(--ease)}
 .pill--talk:hover::before{opacity:1}
 
+/* in-page links glide to near sections (the bar covers the top 68px); far ones fade out and in (page/jump.js) */
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+main,footer{transition:opacity .45s ease}
+.is-jumping main,.is-jumping footer{opacity:0;transition-duration:.25s}
 @media (prefers-reduced-motion:reduce){
   .js .ln > span{transition:none;transform:none}
 }
 
-/* Dark stage: gradient with a hint of phthalo green and fine grain. Content sits above the grain with z-index 1. */
-.stage-dark{position:relative;overflow:hidden;border-radius:var(--radius);color:var(--stage-fg);background:var(--stage-gradient)}
-.stage-dark::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.055;mix-blend-mode:screen;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.62' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* Dark stage: the hero surface (--hero-dark, green glow bottom right) with fine grain. Content sits above the grain with z-index 1. */
+.stage-dark{position:relative;overflow:hidden;border-radius:var(--radius);color:var(--stage-fg);background:var(--hero-dark)}
+.stage-dark::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.055;mix-blend-mode:screen;background-image:var(--grain)}
 
 /*
-  Lite mode: scene/hero.js sets .is-lite on <html> when the browser renders without hardware acceleration
-  (software WebGL or none) or the scene cannot hold its frame rate. Everything that is expensive to paint
-  on the CPU is switched off: the WebGL scene (a static wordmark shows instead), the grain, the moving
-  page backdrop, and blur filters in the mockups.
-  Phones (below 760px at load) get .is-lite and .is-still from the inline script in Base.astro: the layers of
-  grain, backdrop and blurred 3D mockups made iOS WebKit kill and reload the tab.
-  Still mode (.is-still, also set with .is-lite): no scene, the stages show the static wordmark.
+  Lite mode (.is-lite on <html>): phones (below 760px at load, inline script in Base.astro) and desktops that render
+  without hardware acceleration (page/lite.js). Everything that is expensive to paint is switched off: the grain,
+  the moving page backdrop, blur filters in the mockups, and the weight animation of display type (page/weight.js).
+  The layers of grain, backdrop and blurred 3D mockups made iOS WebKit kill and reload the tab on phones.
 */
-.is-lite .stage-dark::after{display:none}
+.is-lite .stage-dark::after,.is-lite .hero::after,.is-lite .closing-stage::after{display:none}
 .is-lite::before{background:radial-gradient(60% 55% at 12% 8%, rgba(18,92,70,.17) 0%, rgba(18,92,70,0) 70%),radial-gradient(55% 50% at 88% 85%, rgba(104,116,190,.2) 0%, rgba(104,116,190,0) 70%)}
 .is-lite [data-mockup] *{filter:none !important;backdrop-filter:none !important}
-.is-still .stage3d canvas,.is-still .closing-mark canvas{display:none}
-.js.is-still .stage-still{display:block}

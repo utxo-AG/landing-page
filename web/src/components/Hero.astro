@@ -1,37 +1,125 @@
 ---
-import Panels from './Panels.astro';
-import wordmark from '../assets/wordmark-white.svg';
+/*
+  Home hero: full-screen dark stage with the headline as display type (letters weighted by page/weight.js),
+  logo and sheet toggles at the top, and the client logo line at the foot, which links to the references.
+  Logo line: the line pulls left, the next logo clings to the right edge and lets go slowly (script below).
+  While the sheet is open over the hero (.is-open, page/sheet.js) headline and logo line fade out and the language shows.
+*/
+import logo from '../assets/wordmark-white.svg';
+import Weighted from './Weighted.astro';
+import NavToggles from './NavToggles.astro';
+import { heroClients } from '../content/clients.js';
+import { alternates } from '../i18n/routes.js';
 
 const { t } = Astro.props;
+const h = t.hero;
+const versions = alternates(Astro.url.pathname);
+const [first, ...rest] = h.clientsLabel.split(', ');
+const names = heroClients.map((client) => client.name).join(', ');
 ---
-<section class="hero" id="top">
-  <div class="stage3d stage-dark" data-stage><img class="stage-still" src={wordmark.src} alt={t.header.logoAlt} width="360" height="216"><canvas role="img" aria-label={t.hero.canvasLabel}></canvas><Panels t={t} mode="stage" /></div>
-  <div class="marks" aria-hidden="true"><i>+</i><i>+</i><i>+</i><i>+</i></div>
+<section class="hero" id="top" data-nav-anchor>
+  <div class="hero-in">
+    <div class="hero-head">
+      <a class="hero-logo" href={t.home}><img src={logo.src} alt={t.header.logoAlt} width="76" height="45"></a>
+      {versions && <nav class="n-lang hero-lang" aria-label={t.header.language}>{Object.entries(versions).map(([lang, path]) => <a href={path} hreflang={lang} lang={lang} data-set-lang={lang} aria-current={lang === t.lang ? 'page' : undefined}>{lang.toUpperCase()}</a>)}</nav>}
+      <NavToggles t={t} tone="dark" />
+    </div>
+    <Weighted as="h1" class="hero-type" lines={h.lines} />
+    <a class="hero-use" href="#referenzen" aria-label={`${h.clientsLabel}: ${names}. ${h.clientsLink}`}>
+      <p aria-hidden="true">{first},{rest.length > 0 && <Fragment><br>{rest.join(', ')}</Fragment>}</p>
+      <span class="hero-lane" aria-hidden="true">
+        {heroClients.map((client) => <img src={client.image.src} alt="" width={client.image.width} height={client.image.height} style={`--k:${client.scale ?? 1}`}>)}
+      </span>
+    </a>
+  </div>
 </section>
 
 <script>
-  const stage = document.querySelector('[data-stage]');
-  const root = document.documentElement;
-  if (import.meta.env.DEV && location.search.includes('scene=on')) root.classList.remove('is-lite', 'is-still');
-  if (!root.classList.contains('is-still')) requestAnimationFrame(() => import('../scene/hero.js').then(({ hero }) => hero(stage)));
+  import { weight } from '../page/weight.js';
+
+  const hero = document.querySelector('.hero');
+  weight(hero.querySelector('[data-weight]'), hero);
+
+  /* T: seconds per logo, HOLD: seconds a logo clings before it gives, SOFT: seconds until it moves at the speed of the line */
+  const T = 8.2;
+  const HOLD = 1.7;
+  const SOFT = 3;
+  const lane = hero.querySelector('.hero-lane');
+  const use = hero.querySelector('.hero-use');
+  const logos = [...lane.children];
+  const n = logos.length;
+  let width = 0;
+  let gap = 0;
+  let t = T * 20 - 1.2;
+  let last = 0;
+  let raf = 0;
+  let visible = false;
+  let speed = 1;
+  let over = false;
+  const smooth = (u) => { const k = Math.min(1, Math.max(0, u)); return k * k * k * (k * (k * 6 - 15) + 10); };
+  const way = (age) => {
+    if (age <= 0) return 0;
+    const u = age / SOFT;
+    return (gap / T) * (u < 1 ? SOFT * u * u * u * (1 - u / 2) : age - SOFT / 2);
+  };
+  const draw = () => {
+    const front = Math.floor((t + HOLD) / T);
+    for (let j = 0; j < n; j++) {
+      const i = front - j;
+      const age = t - i * T;
+      const logo = logos[((i % n) + n) % n];
+      const d = way(age);
+      logo.style.transform = `translate3d(${(-d).toFixed(2)}px,0,0)`;
+      logo.style.opacity = d > width + 20 ? '0' : (0.85 * smooth((age + HOLD) / 1.5)).toFixed(3);
+    }
+  };
+  const size = () => {
+    width = lane.clientWidth;
+    gap = Math.max(innerWidth > 820 ? 318 : 256, (width + 170) / (n - 1.9));
+    draw();
+  };
+  const frame = (now) => {
+    raf = 0;
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    speed += ((over || hero.classList.contains('is-open') ? 0 : 1) - speed) * (1 - Math.exp(-dt * 4));
+    t += dt * speed;
+    draw();
+    if (visible) raf = requestAnimationFrame(frame);
+  };
+  new ResizeObserver(size).observe(lane);
+  use.addEventListener('pointerenter', (e) => { over = e.pointerType === 'mouse'; });
+  use.addEventListener('pointerleave', () => { over = false; });
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (visible && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
+  }).observe(lane);
 </script>
 
 <style is:global>
-.hero{padding:clamp(20px, 2.4vw, 34px) var(--edge) 0}
-.stage3d{height:calc(100svh - clamp(190px, 17vw, 262px));min-height:340px;touch-action:pan-y}
-.stage-still{position:absolute;inset:0;margin:auto;width:min(60%, 720px);height:auto;transition:opacity var(--t-fast) var(--ease)}
-.js .stage-still{display:none}
-.stage3d canvas{position:relative;z-index:1;display:block;width:100%;height:100%;transition:opacity var(--t-move) var(--ease)}
-.stage3d:has(.panel:not([hidden])):not([data-flow]) canvas,.stage3d:has(.panel:not([hidden])) .stage-still{opacity:0}
-.js .stage3d{opacity:0;transform:scale(.97);transition:opacity var(--t-enter) var(--ease) .35s,transform 1.4s var(--ease) .35s}
-.is-ready .stage3d{opacity:1;transform:none}
-.marks{display:flex;justify-content:space-between;align-items:center;height:50px;opacity:.32}
-.marks i{font-style:normal;font-size:22px;font-weight:300;line-height:1}
-@media (max-width:760px){
-  .stage3d{height:auto;min-height:0;aspect-ratio:1 / 1}
-  .marks i:nth-child(2),.marks i:nth-child(3){display:none}
+.hero{position:relative;height:max(560px, 100svh);overflow:hidden;isolation:isolate;background:var(--hero-dark);color:var(--stage-fg)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.03;background-image:var(--grain)}
+.hero-in{height:100%;display:flex;flex-direction:column;padding:clamp(20px, 2.4vw, 36px) var(--edge)}
+.hero-head{display:flex;align-items:center;gap:clamp(18px, 2.4vw, 38px);position:relative;z-index:31}
+.hero-logo{flex:none;width:clamp(56px, 5vw, 76px)}
+.hero-lang{margin-left:auto;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.hero.is-open .hero-lang{opacity:1;visibility:visible}
+.hero-head .hero-logo + .n-nav{margin-left:auto}
+.hero-type{margin:auto 0;font-size:min(10.9vw, 21vh);line-height:.96;letter-spacing:-.055em;cursor:default;touch-action:pan-y;transition:opacity .45s ease}
+.hero.is-open .hero-type{opacity:0}
+.hero-use{display:flex;align-items:center;gap:40px;min-width:0;color:inherit;transition:opacity .4s ease}
+.hero.is-open .hero-use{opacity:0;pointer-events:none}
+.hero-use p{flex:none;font-size:15px;line-height:1.3;letter-spacing:-.01em;opacity:.7;white-space:nowrap;transition:opacity .25s}
+.hero-use:hover p{opacity:1}
+.hero-use:focus-visible{outline-color:var(--stage-fg)}
+.hero-lane{position:relative;flex:1;min-width:0;height:46px;overflow:hidden;--lh:20px;-webkit-mask-image:linear-gradient(90deg, transparent, #000 110px);mask-image:linear-gradient(90deg, transparent, #000 110px)}
+.hero-lane img{position:absolute;right:0;top:calc(50% - var(--lh) * var(--k) / 2);height:calc(var(--lh) * var(--k));width:auto;max-width:none;opacity:0;filter:brightness(0) invert(1);will-change:transform}
+@media (max-width:820px){
+  .hero-lang{display:none}
+  .hero-type{font-size:min(13.4vw, 13vh)}
+  .hero-use{gap:14px}
+  .hero-use p{font-size:14px}
+  .hero-lane{--lh:18px;-webkit-mask-image:linear-gradient(90deg, transparent, #000 40px);mask-image:linear-gradient(90deg, transparent, #000 40px)}
 }
-@media (prefers-reduced-motion:reduce){
-  .js .stage3d{transition:none;opacity:1;transform:none}
-}
+@media (prefers-reduced-motion:reduce){.hero-type,.hero-use,.hero-lang{transition:none}}
 </style>
